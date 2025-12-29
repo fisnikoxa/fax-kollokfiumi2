@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematikë - Udhëzues i Plotë për Studim</title>
+    
+    <!-- MathJax Configuration -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]'], ['$$', '$$']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 3em;
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            color: #2980b9;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 6px solid #3498db;
+        }
+
+        h3 {
+            font-size: 1.6em;
+            color: #16a085;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        h4 {
+            font-size: 1.3em;
+            color: #8e44ad;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .definition {
+            background: #e8f4f8;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .theorem {
+            background: #fef5e7;
+            padding: 25px;
+            border-left: 5px solid #f39c12;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .formula {
+            background: #ffffff;
+            padding: 20px;
+            border: 2px solid #3498db;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.15em;
+            text-align: center;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .example {
+            background: #fff9e6;
+            padding: 30px;
+            border: 2px solid #f39c12;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .example h4 {
+            color: #e67e22;
+            margin-top: 0;
+        }
+
+        .solution {
+            background: #f0f0f0;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #95a5a6;
+        }
+
+        .important {
+            background: #d5f4e6;
+            padding: 20px;
+            border-left: 5px solid #27ae60;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #fadbd8;
+            padding: 20px;
+            border-left: 5px solid #e74c3c;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .note {
+            background: #e8daef;
+            padding: 20px;
+            border-left: 5px solid #9b59b6;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin: 20px 0;
+            padding-left: 40px;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background: #ecf0f1;
+        }
+
+        .steps {
+            counter-reset: step;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .steps li {
+            counter-increment: step;
+            margin: 20px 0;
+            padding-left: 60px;
+            position: relative;
+        }
+
+        .steps li::before {
+            content: "Hapi " counter(step);
+            position: absolute;
+            left: 0;
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .practice {
+            background: #e8f8f5;
+            padding: 25px;
+            border: 2px dashed #16a085;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .practice h4 {
+            color: #16a085;
+            margin-top: 0;
+        }
+
+        code {
+            background: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .toc {
+            background: #34495e;
+            color: white;
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+
+        .toc h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin: 10px 0;
+        }
+
+        .toc a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 1.1em;
+        }
+
+        .toc a:hover {
+            color: #5dade2;
+            text-decoration: underline;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+
+        .visual-aid {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        hr {
+            border: none;
+            border-top: 3px solid #ecf0f1;
+            margin: 50px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Matematikë</h1>
+        <div class="subtitle">Udhëzues i Plotë për Studim dhe Përgatitje për Provim</div>
+
+        <div class="toc">
+            <h3>📋 Përmbajtja</h3>
+            <ul>
+                <li><a href="#tema1">1. Induksionet Matematikore</a></li>
+                <li><a href="#tema2">2. Formulat e De Moivre (Muavrit)</a></li>
+                <li><a href="#tema3">3. Simboli i Prodhimit Π</a></li>
+                <li><a href="#tema4">4. Formulat e Logaritmeve</a></li>
+                <li><a href="#tema5">5. Matricat dhe Percaktorët</a></li>
+                <li><a href="#tema6">6. Shumëzimi i Matricave</a></li>
+                <li><a href="#tema7">7. Sistemi i Ekuacioneve Lineare</a></li>
+                <li><a href="#tema8">8. Sistemi i Barazimeve Lineare Homogjene</a></li>
+            </ul>
+        </div>
+
+        <!-- TEMA 1 -->
+        <h2 id="tema1">1. Induksionet Matematikore</h2>
+
+        <div class="definition">
+            <h3>Përkufizimi</h3>
+            <p><strong>Induksioni matematik</strong> është një metodë provimi rigoroze që përdoret në matematikë për të provuar se një pohim është i vërtetë për të gjithë numrat natyrorë n ≥ n₀ (ku n₀ është zakonisht 1).</p>
+            <p>Kjo metodë bazohet në principin e dominosë: nëse rrëzojmë dominon e parë dhe çdo domino që rrëzohet shkakton rrëzimin e dominosë tjetër, atëherë të gjitha dominot do të rrëzohen.</p>
+        </div>
+
+        <h3>Struktura e Provimit me Induksion</h3>
+
+        <p>Një provim me induksion matematik përbëhet nga tre hapa themelorë që duhet të ndiqen me rigor:</p>
+
+        <div class="theorem">
+            <h4>Tre Hapat e Induksionit Matematik</h4>
+            
+            <ol class="steps">
+                <li><strong>Baza e Induksionit (Base Case):</strong> Provoni që pohimi P(n) është i vërtetë për rastin fillestar n = n₀. Zakonisht n₀ = 1, por mund të jetë çdo numër natyror tjetër sipas kontekstit të problemit.</li>
+                
+                <li><strong>Hipoteza Induktive (Inductive Hypothesis):</strong> Supozojmë që pohimi P(n) është i vërtetë për një vlerë arbitrare n = k, ku k ≥ n₀. Kjo është një supozim që e marrim për të punuar me të, dhe quhet "hipoteza induktive".</li>
+                
+                <li><strong>Hapi Induktiv (Inductive Step):</strong> Duke përdorur hipotezën induktive, provoni që pohimi P(n) është gjithashtu i vërtetë për n = k + 1. Nëse ky provim ka sukses, atëherë kemi treguar që nëse pohimi funksionon për k, ai funksionon edhe për k + 1.</li>
+            </ol>
+        </div>
+
+        <div class="important">
+            <strong>💡 Pse Funksionon Induksioni?</strong>
+            <p>Pasi kemi provuar që:</p>
+            <ul>
+                <li>Pohimi është i vërtetë për n = n₀ (baza)</li>
+                <li>Nëse është i vërtetë për k, atëherë është i vërtetë për k + 1 (hapi induktiv)</li>
+            </ul>
+            <p>Atëherë ne mund të konkludojmë:</p>
+            <ul>
+                <li>P(n₀) është i vërtetë (nga baza)</li>
+                <li>P(n₀ + 1) është i vërtetë (duke aplikuar hapin induktiv në P(n₀))</li>
+                <li>P(n₀ + 2) është i vërtetë (duke aplikuar hapin induktiv në P(n₀ + 1))</li>
+                <li>...dhe kështu me radhë për të gjithë numrat natyrorë!</li>
+            </ul>
+        </div>
+
+        <h3>Formula të Rëndësishme që Provohen me Induksion</h3>
+
+        <h4>1. Shuma e Numrave Natyrorë</h4>
+        <div class="formula">
+            $$1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}$$
+        </div>
+        <p>Kjo formulë, e njohur edhe si formula e Gauss-it, na jep shumën e \(n\) numrave të parë natyrorë. Sipas legjendës, Carl Friedrich Gauss e zbuloi këtë formulë kur ishte vetëm 7 vjeç.</p>
+
+        <h4>2. Shuma e Katrorëve</h4>
+        <div class="formula">
+            $$1^2 + 2^2 + 3^2 + \cdots + n^2 = \frac{n(n+1)(2n+1)}{6}$$
+        </div>
+        <p>Kjo formulë na jep shumën e katrorëve të \(n\) numrave të parë natyrorë.</p>
+
+        <h4>3. Shuma e Kubëve</h4>
+        <div class="formula">
+            $$1^3 + 2^3 + 3^3 + \cdots + n^3 = \left[\frac{n(n+1)}{2}\right]^2$$
+        </div>
+        <p>Vërejtje interesante: Shuma e kubëve është e barabartë me katrorin e shumës së numrave natyrorë!</p>
+
+        <h4>4. Progresioni Gjeometrik</h4>
+        <div class="formula">
+            $$1 + r + r^2 + r^3 + \cdots + r^n = \frac{r^{n+1} - 1}{r - 1} \quad \text{për } r \neq 1$$
+        </div>
+        <p>Kjo formulë përdoret për të llogaritur shumën e një vargu gjeometrik. Kur \(r = 1\), shuma është thjesht \(n + 1\).</p>
+
+        <h4>5. Formula Binomiale</h4>
+        <div class="formula">
+            $$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k$$
+        </div>
+        <p>Ku \(\binom{n}{k} = \frac{n!}{k!(n-k)!}\) janë koeficientët binomial.</p>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 1: Provimi i Formulës së Shumës së Numrave Natyrorë</h4>
+            
+            <p><strong>Deklarata për t'u provuar:</strong></p>
+            <p>Për çdo numër natyror \(n \geq 1\), është e vërtetë që:</p>
+            <div class="formula">
+                $$P(n): \quad 1 + 2 + 3 + \cdots + n = \frac{n(n+1)}{2}$$
+            </div>
+
+            <div class="solution">
+                <p><strong>Hapi 1: Baza e Induksionit (\(n = 1\))</strong></p>
+                <p>Duhet të verifikojmë që formula funksionon për \(n = 1\):</p>
+                <p>Ana e majtë: \(1\)</p>
+                <p>Ana e djathtë: \(\frac{1(1+1)}{2} = \frac{1 \cdot 2}{2} = \frac{2}{2} = 1\)</p>
+                <p>Ana e majtë = Ana e djathtë ✓</p>
+                <p>Pra, \(P(1)\) është e vërtetë.</p>
+                
+                <p><strong>Hapi 2: Hipoteza Induktive</strong></p>
+                <p>Supozojmë që formula është e vërtetë për \(n = k\), ku \(k \geq 1\). Pra, supozojmë që:</p>
+                <div class="formula">
+                    $$1 + 2 + 3 + \cdots + k = \frac{k(k+1)}{2}$$
+                </div>
+                <p>Kjo është hipoteza jonë - ne e pranojmë këtë si të vërtetë për momentin.</p>
+                
+                <p><strong>Hapi 3: Hapi Induktiv (\(n = k + 1\))</strong></p>
+                <p>Tani duhet të provoj që formula është e vërtetë për \(n = k + 1\). Pra, duhet të tregoj që:</p>
+                <div class="formula">
+                    $$1 + 2 + 3 + \cdots + k + (k+1) = \frac{(k+1)(k+2)}{2}$$
+                </div>
+                
+                <p>Le të fillojmë me anën e majtë:</p>
+                <p>
+                    \begin{align}
+                    &1 + 2 + 3 + \cdots + k + (k+1) \\
+                    &= [1 + 2 + 3 + \cdots + k] + (k+1) \\
+                    &= \frac{k(k+1)}{2} + (k+1) \quad \text{[duke përdorur hipotezën induktive]} \\
+                    &= \frac{k(k+1)}{2} + \frac{2(k+1)}{2} \quad \text{[duke shkruar } (k+1) \text{ si } \frac{2(k+1)}{2}\text{]} \\
+                    &= \frac{k(k+1) + 2(k+1)}{2} \\
+                    &= \frac{(k+1)(k + 2)}{2}
+                    \end{align}
+                </p>
+                
+                <p>Kjo është saktësisht ajo që duam të provoj! Pra \(P(k+1)\) është e vërtetë.</p>
+                
+                <p><strong>Përfundim:</strong></p>
+                <p>Duke qenë se:</p>
+                <ul>
+                    <li>\(P(1)\) është e vërtetë (baza)</li>
+                    <li>\(P(k) \Rightarrow P(k+1)\) (hapi induktiv)</li>
+                </ul>
+                <p>Sipas principit të induksionit matematik, \(P(n)\) është e vërtetë për të gjithë numrat natyrorë \(n \geq 1\). ∎</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 2: Provimi i Formulës së Shumës së Katrorëve</h4>
+            
+            <p><strong>Deklarata:</strong> Për çdo \(n \geq 1\):</p>
+            <div class="formula">
+                $$P(n): \quad 1^2 + 2^2 + 3^2 + \cdots + n^2 = \frac{n(n+1)(2n+1)}{6}$$
+            </div>
+
+            <div class="solution">
+                <p><strong>Baza (\(n = 1\)):</strong></p>
+                <p>Ana e majtë: \(1^2 = 1\)</p>
+                <p>Ana e djathtë: \(\frac{1(1+1)(2 \cdot 1+1)}{6} = \frac{1 \cdot 2 \cdot 3}{6} = \frac{6}{6} = 1\) ✓</p>
+                
+                <p><strong>Hipoteza Induktive:</strong></p>
+                <p>Supozojmë që për \(n = k\):</p>
+                <div class="formula">
+                    $$1^2 + 2^2 + \cdots + k^2 = \frac{k(k+1)(2k+1)}{6}$$
+                </div>
+                
+                <p><strong>Hapi Induktiv (\(n = k+1\)):</strong></p>
+                <p>Duhet të provoj:</p>
+                <div class="formula">
+                    $$1^2 + 2^2 + \cdots + k^2 + (k+1)^2 = \frac{(k+1)(k+2)(2k+3)}{6}$$
+                </div>
+                
+                <p>Duke filluar nga ana e majtë:</p>
+                <p>
+                    \begin{align}
+                    &1^2 + 2^2 + \cdots + k^2 + (k+1)^2 \\
+                    &= \frac{k(k+1)(2k+1)}{6} + (k+1)^2 \quad \text{[nga hipoteza]} \\
+                    &= \frac{k(k+1)(2k+1)}{6} + \frac{6(k+1)^2}{6} \\
+                    &= \frac{(k+1)[k(2k+1) + 6(k+1)]}{6} \\
+                    &= \frac{(k+1)(2k^2 + k + 6k + 6)}{6} \\
+                    &= \frac{(k+1)(2k^2 + 7k + 6)}{6} \\
+                    &= \frac{(k+1)(k+2)(2k+3)}{6}
+                    \end{align}
+                </p>
+                
+                <p>Kjo është saktësisht formula për \(n = k+1\)! ✓</p>
+                
+                <p><strong>Përfundim:</strong> Me induksion matematik, formula është e vërtetë për të gjithë \(n \geq 1\). ∎</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 3: Mosbarazimi me Induksion</h4>
+            
+            <p><strong>Deklarata:</strong> Provoni që \(2^n > n^2\) për të gjithë \(n \geq 5\).</p>
+
+            <div class="solution">
+                <p><strong>Baza (\(n = 5\)):</strong></p>
+                <p>\(2^5 = 32\) dhe \(5^2 = 25\)</p>
+                <p>\(32 > 25\) ✓</p>
+                
+                <p><strong>Hipoteza:</strong> Supozojmë që \(2^k > k^2\) për \(k \geq 5\)</p>
+                
+                <p><strong>Hapi Induktiv:</strong> Duhet të provoj që \(2^{k+1} > (k+1)^2\)</p>
+                
+                <p>
+                    \begin{align}
+                    2^{k+1} &= 2 \cdot 2^k > 2k^2 \quad \text{[nga hipoteza]}
+                    \end{align}
+                </p>
+                
+                <p>Duhet të tregoj që: \(2k^2 > (k+1)^2 = k^2 + 2k + 1\)</p>
+                <p>
+                    \begin{align}
+                    2k^2 &> k^2 + 2k + 1 \\
+                    k^2 &> 2k + 1 \\
+                    k^2 - 2k - 1 &> 0
+                    \end{align}
+                </p>
+                
+                <p>Për \(k \geq 5\): \(25 - 10 - 1 = 14 > 0\) ✓</p>
+                
+                <p>Pra, \(2^n > n^2\) për të gjithë \(n \geq 5\). ∎</p>
+            </div>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Provoni me induksion: 1 + 3 + 5 + ... + (2n-1) = n²</li>
+                <li>Provoni me induksion: 1³ + 2³ + ... + n³ = [n(n+1)/2]²</li>
+                <li>Provoni me induksion: 2 + 4 + 6 + ... + 2n = n(n+1)</li>
+                <li>Provoni me induksion: 1·2 + 2·3 + 3·4 + ... + n(n+1) = n(n+1)(n+2)/3</li>
+                <li>Provoni që 3ⁿ - 1 është i plotpjesëtueshëm me 2 për çdo n ≥ 1</li>
+                <li>Provoni që n! > 2ⁿ për çdo n ≥ 4</li>
+            </ol>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Gabime të Zakonshme në Induksion</strong>
+            <ul>
+                <li><strong>Harrimi i bazës:</strong> Nuk është e mjaftueshme të provosh vetëm hapin induktiv. Duhet të provosh edhe bazën!</li>
+                <li><strong>Përdorimi i gabuar i hipotezës:</strong> Në hapin induktiv, duhet të përdorësh hipotezën induktive. Nuk mund të supozosh atë që po përpiqesh të provosh!</li>
+                <li><strong>Llogaritje të gabuara algjebrike:</strong> Kontrollo me kujdes çdo hap të llogaritjes.</li>
+                <li><strong>Baza e gabuar:</strong> Sigurohu që të përdorësh vlerën e duhur për n₀.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- TEMA 2 -->
+        <h2 id="tema2">2. Formulat e De Moivre (Muavrit)</h2>
+
+        <div class="definition">
+            <h3>Hyrje në Numrat Kompleksë</h3>
+            <p>Numrat kompleksë janë numra të formës z = a + bi, ku:</p>
+            <ul>
+                <li><strong>a</strong> është pjesa reale: Re(z) = a</li>
+                <li><strong>b</strong> është pjesa imagjinare: Im(z) = b</li>
+                <li><strong>i</strong> është njësia imagjinare ku i² = -1</li>
+            </ul>
+            <p>Numrat kompleksë mund të përfaqësohen në disa forma të ndryshme, dhe forma trigonometrike është veçanërisht e dobishme për shumëzim, pjesëtim, fuqi dhe rrënjë.</p>
+        </div>
+
+        <h3>Forma Trigonometrike (Polare) e Numrit Kompleks</h3>
+
+        <p>Çdo numër kompleks \(z = a + bi\) mund të shkruhet në formë trigonometrike:</p>
+
+        <div class="formula">
+            $$z = r(\cos \theta + i \sin \theta) = r \cdot \text{cis } \theta$$
+        </div>
+
+        <p>Ku:</p>
+        <ul>
+            <li><strong>\(r = |z| = \sqrt{a^2 + b^2}\)</strong> quhet <em>moduli</em> ose <em>vlera absolute</em> e \(z\)</li>
+            <li><strong>\(\theta = \arg(z) = \arctan(b/a)\)</strong> quhet <em>argumenti</em> e \(z\) (këndi në radian)</li>
+        </ul>
+
+        <div class="note">
+            <strong>📌 Shënim për Argumentin</strong>
+            <p>Kur llogaritni argumentin θ = arctan(b/a), duhet të merrni parasysh në cilin kuadrant ndodhet numri kompleks:</p>
+            <ul>
+                <li><strong>Kuadranti I</strong> (a > 0, b > 0): θ = arctan(b/a)</li>
+                <li><strong>Kuadranti II</strong> (a < 0, b > 0): θ = π - arctan(|b/a|)</li>
+                <li><strong>Kuadranti III</strong> (a < 0, b < 0): θ = π + arctan(|b/a|)</li>
+                <li><strong>Kuadranti IV</strong> (a > 0, b < 0): θ = 2π - arctan(|b/a|)</li>
+            </ul>
+        </div>
+
+        <div class="theorem">
+            <h3>Formula e De Moivre për Fuqitë</h3>
+            <p>Nëse \(z = r(\cos \theta + i \sin \theta)\), atëherë:</p>
+            <div class="formula">
+                $$z^n = [r(\cos \theta + i \sin \theta)]^n = r^n(\cos n\theta + i \sin n\theta)$$
+            </div>
+            <p>Në formë të shkurtër:</p>
+            <div class="formula">
+                $$(\text{cis } \theta)^n = \text{cis}(n\theta)$$
+            </div>
+            <p>Kjo formulë thjeshtëson jashtëzakonisht llogaritjen e fuqive të numrave kompleksë.</p>
+        </div>
+
+        <div class="theorem">
+            <h3>Formula e De Moivre për Rrënjët</h3>
+            <p>Rrënjët e \(n\)-ta të numrit kompleks \(z = r(\cos \theta + i \sin \theta)\) jepen nga:</p>
+            <div class="formula">
+                $$z_k = \sqrt[n]{r} \cdot \left[\cos\left(\frac{\theta + 2\pi k}{n}\right) + i \sin\left(\frac{\theta + 2\pi k}{n}\right)\right]$$
+            </div>
+            <p>Ku <strong>\(k = 0, 1, 2, \ldots, n-1\)</strong></p>
+            <p>Kjo do të thotë që çdo numër kompleks jo-zero ka saktësisht <strong>\(n\)</strong> rrënjë të \(n\)-ta të ndryshme, dhe ato janë të shpërndara njëtrajtshëm në një rreth me rreze \(\sqrt[n]{r}\).</p>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 1: Llogaritja e (1 + i)⁸</h4>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Kthimi në formë trigonometrike</strong></p>
+                <p>\(z = 1 + i\), pra \(a = 1, b = 1\)</p>
+                
+                <p>Moduli: \(r = \sqrt{a^2 + b^2} = \sqrt{1^2 + 1^2} = \sqrt{2}\)</p>
+                
+                <p>Argumenti: \(\theta = \arctan(b/a) = \arctan(1/1) = \arctan(1) = \frac{\pi}{4}\)</p>
+                <p>(Numri është në kuadrantin e parë pasi \(a > 0\) dhe \(b > 0\))</p>
+                
+                <p>Pra: \(1 + i = \sqrt{2}\left(\cos \frac{\pi}{4} + i \sin \frac{\pi}{4}\right)\)</p>
+                
+                <p><strong>Hapi 2: Aplikimi i formulës së De Moivre</strong></p>
+                <p>
+                    \begin{align}
+                    (1 + i)^8 &= \left[\sqrt{2}\left(\cos \frac{\pi}{4} + i \sin \frac{\pi}{4}\right)\right]^8 \\
+                    &= (\sqrt{2})^8 \cdot \left(\cos \frac{8\pi}{4} + i \sin \frac{8\pi}{4}\right) \\
+                    &= 2^4 \cdot (\cos 2\pi + i \sin 2\pi) \\
+                    &= 16 \cdot (1 + 0i) \\
+                    &= \mathbf{16}
+                    \end{align}
+                </p>
+                
+                <p><strong>Verifikimi:</strong> Mund të verifikojmë duke e llogaritur drejtpërdrejt:</p>
+                <p>\((1+i)^2 = 1 + 2i + i^2 = 1 + 2i - 1 = 2i\)</p>
+                <p>\((1+i)^4 = (2i)^2 = 4i^2 = -4\)</p>
+                <p>\((1+i)^8 = (-4)^2 = 16\) ✓</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 2: Gjetja e Rrënjëve Kubuara të 8</h4>
+            
+            <p>Duam të gjejmë të gjitha zgjidhjet e ekuacionit z³ = 8</p>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Kthimi i 8 në formë trigonometrike</strong></p>
+                <p>8 = 8 + 0i</p>
+                <p>r = 8, θ = 0 (numër pozitiv real)</p>
+                <p>8 = 8(cos 0 + i sin 0)</p>
+                
+                <p><strong>Hapi 2: Aplikimi i formulës për rrënjë</strong></p>
+                <p>ⁿ√r = ³√8 = 2</p>
+                
+                <p>Për k = 0, 1, 2, kemi:</p>
+                
+                <p><strong>k = 0:</strong></p>
+                <p>z₀ = 2[cos(0 + 2π·0)/3 + i sin(0 + 2π·0)/3]</p>
+                <p>= 2(cos 0 + i sin 0)</p>
+                <p>= 2(1 + 0i)</p>
+                <p>= <strong>2</strong></p>
+                
+                <p><strong>k = 1:</strong></p>
+                <p>z₁ = 2[cos(0 + 2π·1)/3 + i sin(0 + 2π·1)/3]</p>
+                <p>= 2(cos 2π/3 + i sin 2π/3)</p>
+                <p>= 2(-1/2 + i√3/2)</p>
+                <p>= <strong>-1 + i√3</strong></p>
+                
+                <p><strong>k = 2:</strong></p>
+                <p>z₂ = 2[cos(0 + 2π·2)/3 + i sin(0 + 2π·2)/3]</p>
+                <p>= 2(cos 4π/3 + i sin 4π/3)</p>
+                <p>= 2(-1/2 - i√3/2)</p>
+                <p>= <strong>-1 - i√3</strong></p>
+                
+                <p><strong>Verifikimi për z₁:</strong></p>
+                <p>(-1 + i√3)³ = ... = 8 ✓</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 3: Llogaritja e (√3 - i)¹⁰</h4>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Forma trigonometrike</strong></p>
+                <p>z = √3 - i, pra a = √3, b = -1</p>
+                
+                <p>r = √((√3)² + (-1)²) = √(3 + 1) = √4 = 2</p>
+                
+                <p>θ = arctan(-1/√3)</p>
+                <p>Meqë a > 0 dhe b < 0, jemi në kuadrantin IV:</p>
+                <p>θ = 2π - π/6 = 11π/6 (ose -π/6)</p>
+                
+                <p>√3 - i = 2(cos(-π/6) + i sin(-π/6))</p>
+                
+                <p><strong>Hapi 2: Aplikimi i De Moivre</strong></p>
+                <p>(√3 - i)¹⁰ = 2¹⁰[cos(-10π/6) + i sin(-10π/6)]</p>
+                <p>= 1024[cos(-5π/3) + i sin(-5π/3)]</p>
+                <p>= 1024[cos(π/3) + i sin(π/3)]  (pasi cos dhe sin janë periodike)</p>
+                <p>= 1024[1/2 + i√3/2]</p>
+                <p>= <strong>512 + 512i√3</strong></p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 4: Rrënjët e Katërta të -16</h4>
+            
+            <p>Gjeni të gjitha zgjidhjet e z⁴ = -16</p>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Forma trigonometrike e -16</strong></p>
+                <p>-16 = 16(cos π + i sin π)</p>
+                <p>r = 16, θ = π</p>
+                
+                <p><strong>Hapi 2: Rrënjët</strong></p>
+                <p>⁴√16 = 2</p>
+                
+                <p>zₖ = 2[cos((π + 2πk)/4) + i sin((π + 2πk)/4)], k = 0,1,2,3</p>
+                
+                <p><strong>k = 0:</strong> z₀ = 2(cos π/4 + i sin π/4) = 2(√2/2 + i√2/2) = √2 + i√2</p>
+                <p><strong>k = 1:</strong> z₁ = 2(cos 3π/4 + i sin 3π/4) = -√2 + i√2</p>
+                <p><strong>k = 2:</strong> z₂ = 2(cos 5π/4 + i sin 5π/4) = -√2 - i√2</p>
+                <p><strong>k = 3:</strong> z₃ = 2(cos 7π/4 + i sin 7π/4) = √2 - i√2</p>
+            </div>
+        </div>
+
+        <h3>Aplikime të Formulave të De Moivre</h3>
+
+        <div class="important">
+            <h4>Ku Përdoren Formula të De Moivre?</h4>
+            <ol>
+                <li><strong>Shumëzimi dhe Pjesëtimi i Numrave Kompleksë:</strong> Në formë polare, shumëzimi bëhet duke shumëzuar modulet dhe duke mbledhur argumentet.</li>
+                <li><strong>Fuqitë e Numrave Kompleksë:</strong> Më e thjeshtë sesa të zgjerosh binomialin.</li>
+                <li><strong>Rrënjët e Unitetit:</strong> Zgjidhjet e zⁿ = 1 quhen rrënjët e n-ta të unitetit.</li>
+                <li><strong>Zgjidhja e Ekuacioneve Algjebrike:</strong> Gjetja e të gjitha rrënjëve komplekse.</li>
+                <li><strong>Identitete Trigonometrike:</strong> Derivimi i formulave për sin(nθ) dhe cos(nθ).</li>
+            </ol>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Llogaritni (1 - i)⁶</li>
+                <li>Llogaritni (-1 + i√3)⁵</li>
+                <li>Gjeni të gjitha rrënjët e katërta të 16</li>
+                <li>Gjeni të gjitha rrënjët e pesta të i</li>
+                <li>Zgjidhni ekuacionin z⁴ + 16 = 0</li>
+                <li>Provoni që |zⁿ| = |z|ⁿ duke përdorur De Moivre</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- TEMA 3 -->
+        <h2 id="tema3">3. Simboli i Prodhimit Π</h2>
+
+        <div class="definition">
+            <h3>Përkufizimi</h3>
+            <p>Simboli <strong>Π</strong> (shkronja greke pi e madhe) përdoret për të shënuar prodhimin (shumëzimin) e një vargu elementesh, ashtu siç simboli <strong>Σ</strong> (sigma) përdoret për shumën.</p>
+            <div class="formula">
+                $$\prod_{i=1}^{n} a_i = a_1 \cdot a_2 \cdot a_3 \cdot \ldots \cdot a_n$$
+            </div>
+            <p>Kjo lexohet: "Prodhimi i \(a_i\) për \(i\) që shkon nga 1 deri në \(n\)"</p>
+        </div>
+
+        <p>Ashtu si Σ (sigma) na lejon të shkurtojmë shuma të gjata, Π (pi) na lejon të shkurtojmë prodhime të gjata. Kjo notacion është veçanërisht e dobishme në kombinatorikë, probabilitet dhe analizë.</p>
+
+        <h3>Vetitë Themelore të Simbolit Π</h3>
+
+        <div class="theorem">
+            <h4>Vetia 1: Shumëzimi me Konstante</h4>
+            <div class="formula">
+                $$\prod_{i=1}^{n} (c \cdot a_i) = c^n \cdot \prod_{i=1}^{n} a_i$$
+            </div>
+            <p><strong>Shpjegim:</strong> Nëse çdo term shumëzohet me një konstante \(c\), atëherë prodhimi total shumëzohet me \(c^n\) (sepse \(c\) del \(n\) herë nga prodhimi).</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\displaystyle \prod_{i=1}^{3} (2a_i) = 2a_1 \cdot 2a_2 \cdot 2a_3 = 2^3 \cdot a_1a_2a_3 = 8 \cdot \prod_{i=1}^{3} a_i\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Vetia 2: Ndarja e Prodhimit</h4>
+            <div class="formula">
+                $$\prod_{i=1}^{n} (a_i \cdot b_i) = \left[\prod_{i=1}^{n} a_i\right] \cdot \left[\prod_{i=1}^{n} b_i\right]$$
+            </div>
+            <p><strong>Shpjegim:</strong> Prodhimi i produkteve është i barabartë me produktin e prodhimeve.</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\displaystyle \prod_{i=1}^{3} (2i \cdot 3i) = \prod_{i=1}^{3} (2i) \cdot \prod_{i=1}^{3} (3i)\)</p>
+            <p>\(= (2 \cdot 4 \cdot 6) \cdot (3 \cdot 6 \cdot 9) = 48 \cdot 162 = 7776\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Vetia 3: Fuqia e Prodhimit</h4>
+            <div class="formula">
+                $$\left[\prod_{i=1}^{n} a_i\right]^m = \prod_{i=1}^{n} (a_i^m)$$
+            </div>
+            <p><strong>Shpjegim:</strong> Fuqia e një prodhimi është e barabartë me prodhimin e fuqive.</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\displaystyle \left[\prod_{i=1}^{3} i\right]^2 = (1 \cdot 2 \cdot 3)^2 = 6^2 = 36\)</p>
+            <p>\(\displaystyle \prod_{i=1}^{3} i^2 = 1^2 \cdot 2^2 \cdot 3^2 = 1 \cdot 4 \cdot 9 = 36\) ✓</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Vetia 4: Lidhja me Logaritmet (Shumë e Rëndësishme!)</h4>
+            <div class="formula">
+                $$\log\left[\prod_{i=1}^{n} a_i\right] = \sum_{i=1}^{n} \log(a_i)$$
+            </div>
+            <p><strong>Shpjegim:</strong> Logaritmi i një prodhimi është i barabartë me shumën e logaritmeve. Kjo është shumë e dobishme sepse e kthen një problem shumëzimi në një problem mbledhje, që shpesh është më i thjeshtë.</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log(2 \cdot 3 \cdot 5) = \log 2 + \log 3 + \log 5\)</p>
+            <p>\(\log 30 = \log 2 + \log 3 + \log 5\) ✓</p>
+        </div>
+
+        <h3>Shembuj të Rëndësishëm me Prodhimin</h3>
+
+        <div class="example">
+            <h4>📝 Shembull 1: Faktorialet</h4>
+            
+            <p>Aplikimi më i njohur i simbolit Π është për të përfaqësuar faktoriale:</p>
+            <div class="formula">
+                n! = ∏(i=1 to n) i = 1 · 2 · 3 · ... · n
+            </div>
+            
+            <div class="solution">
+                <p><strong>Vlera të veçanta:</strong></p>
+                <ul>
+                    <li>0! = 1 (sipas konventës)</li>
+                    <li>1! = 1</li>
+                    <li>2! = 1 · 2 = 2</li>
+                    <li>3! = 1 · 2 · 3 = 6</li>
+                    <li>4! = 1 · 2 · 3 · 4 = 24</li>
+                    <li>5! = 1 · 2 · 3 · 4 · 5 = 120</li>
+                    <li>10! = 3,628,800</li>
+                </ul>
+                
+                <p><strong>Vetitë:</strong></p>
+                <p>n! = n · (n-1)!</p>
+                <p>∏(i=1 to n) i = n!</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 2: Prodhimi i Fuqive</h4>
+            
+            <p>Llogaritni: ∏(i=1 to n) xⁱ</p>
+            
+            <div class="solution">
+                <p>∏(i=1 to n) xⁱ = x¹ · x² · x³ · ... · xⁿ</p>
+                <p>= x^(1+2+3+...+n)</p>
+                <p>= x^(n(n+1)/2)</p>
+                
+                <p><strong>Shembull konkret me n = 4:</strong></p>
+                <p>∏(i=1 to 4) xⁱ = x · x² · x³ · x⁴ = x^(1+2+3+4) = x¹⁰</p>
+                <p>Verifikimi: 1+2+3+4 = 10 ✓</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 3: Prodhimi Teleskopik</h4>
+            
+            <p>Llogaritni: ∏(i=1 to n) (1 + 1/i) = ∏(i=1 to n) ((i+1)/i)</p>
+            
+            <div class="solution">
+                <p>Le të shkruajmë termat e parë:</p>
+                <p>∏(i=1 to n) ((i+1)/i) = (2/1) · (3/2) · (4/3) · (5/4) · ... · ((n+1)/n)</p>
+                
+                <p>Vërehet që ka shkurtim teleskopik:</p>
+                <p>= (2̶/̶1̶) · (3̶/̶2̶) · (4̶/̶3̶) · (5̶/̶4̶) · ... · ((n+1)/̶n̶)</p>
+                <p>= (n+1)/1</p>
+                <p>= <strong>n + 1</strong></p>
+                
+                <p><strong>Verifikimi për n = 5:</strong></p>
+                <p>(2/1)(3/2)(4/3)(5/4)(6/5) = 6 = 5 + 1 ✓</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 4: Prodhimi i Numrave Çift</h4>
+            
+            <p>Llogaritni: ∏(i=1 to n) (2i)</p>
+            
+            <div class="solution">
+                <p>∏(i=1 to n) (2i) = 2 · 4 · 6 · 8 · ... · (2n)</p>
+                <p>= 2¹ · 2² · 2³ · ... · 2ⁿ · (1·2·3·...·n)</p>
+                <p>Gabim! Le të riprovoj:</p>
+                
+                <p>∏(i=1 to n) (2i) = (2·1) · (2·2) · (2·3) · ... · (2·n)</p>
+                <p>= 2ⁿ · (1 · 2 · 3 · ... · n)</p>
+                <p>= 2ⁿ · n!</p>
+                
+                <p><strong>Shembull për n = 4:</strong></p>
+                <p>∏(i=1 to 4) (2i) = 2 · 4 · 6 · 8 = 384</p>
+                <p>2⁴ · 4! = 16 · 24 = 384 ✓</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 5: Prodhimi Gjeometrik</h4>
+            
+            <p>Llogaritni: ∏(i=0 to n) rⁱ</p>
+            
+            <div class="solution">
+                <p>∏(i=0 to n) rⁱ = r⁰ · r¹ · r² · ... · rⁿ</p>
+                <p>= r^(0+1+2+...+n)</p>
+                <p>= r^(n(n+1)/2)</p>
+                
+                <p><strong>Shembull për r = 2, n = 3:</strong></p>
+                <p>∏(i=0 to 3) 2ⁱ = 2⁰ · 2¹ · 2² · 2³ = 1 · 2 · 4 · 8 = 64</p>
+                <p>2^(3·4/2) = 2⁶ = 64 ✓</p>
+            </div>
+        </div>
+
+        <div class="important">
+            <h4>💡 Lidhja me Logaritmet në Praktikë</h4>
+            <p>Kur duam të llogaritim prodhime shumë të mëdha, përdorim logaritmet:</p>
+            
+            <p><strong>Problem:</strong> Llogaritni 10! = 1·2·3·4·5·6·7·8·9·10</p>
+            
+            <p><strong>Metodë me logaritme:</strong></p>
+            <p>log(10!) = log 1 + log 2 + log 3 + ... + log 10</p>
+            <p>= 0 + 0.301 + 0.477 + 0.602 + 0.699 + 0.778 + 0.845 + 0.903 + 0.954 + 1.000</p>
+            <p>= 6.559</p>
+            <p>10! = 10^6.559 ≈ 3,628,800</p>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Llogaritni: ∏(i=1 to 5) i</li>
+                <li>Llogaritni: ∏(i=2 to 5) i</li>
+                <li>Thjeshtoni: ∏(i=1 to n) (i/(i+1))</li>
+                <li>Llogaritni: ∏(i=1 to 4) (2i + 1)</li>
+                <li>Provoni që: ∏(i=1 to n) (1 - 1/i²) = (n+1)/(2n)</li>
+                <li>Shprehni me Π: (n!)²</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- TEMA 4 -->
+        <h2 id="tema4">4. Formulat e Logaritmeve</h2>
+
+        <div class="definition">
+            <h3>Përkufizimi i Logaritmit</h3>
+            <p>Logaritmi është operacioni i anasjelltë (invers) i eksponencialës. Nëse:</p>
+            <div class="formula">
+                $$a^x = b$$
+            </div>
+            <p>Atëherë:</p>
+            <div class="formula">
+                $$\log_a(b) = x$$
+            </div>
+            <p>Lexohet: "Logaritmi me bazë \(a\) i \(b\) është \(x\)"</p>
+            <p>Me fjalë të tjera: <strong>Logaritmi na thotë se në cilën fuqi duhet të ngremë bazën për të marrë argumentin.</strong></p>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ Kushtet e Ekzistencës</h4>
+            <p>Për të ekzistuar logₐ(b), duhet:</p>
+            <ul>
+                <li><strong>a > 0 dhe a ≠ 1</strong> (baza duhet të jetë pozitive dhe e ndryshme nga 1)</li>
+                <li><strong>b > 0</strong> (argumenti duhet të jetë pozitiv)</li>
+            </ul>
+            <p><strong>Gabime të shpeshta:</strong></p>
+            <ul>
+                <li>log₂(-4) NUK ekziston (argument negativ)</li>
+                <li>log₁(5) NUK ekziston (baza nuk mund të jetë 1)</li>
+                <li>log₋₂(8) NUK përkufizohet (baza negative)</li>
+            </ul>
+        </div>
+
+        <h3>10 Formulat Themelore të Logaritmeve</h3>
+
+        <div class="theorem">
+            <h4>Formula 1: Përkufizimi Bazë</h4>
+            <div class="formula">
+                $$\log_a(b) = x \quad \Leftrightarrow \quad a^x = b$$
+            </div>
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log_2(8) = 3\) sepse \(2^3 = 8\)</p>
+            <p>\(\log_{10}(100) = 2\) sepse \(10^2 = 100\)</p>
+            <p>\(\log_5(1/25) = -2\) sepse \(5^{-2} = 1/25\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 2: Logaritmi i Prodhimit</h4>
+            <div class="formula">
+                $$\log_a(xy) = \log_a(x) + \log_a(y)$$
+            </div>
+            <p><strong>Shpjegim:</strong> Logaritmi i një prodhimi është shuma e logaritmeve.</p>
+            <p>Kjo është vetia më e rëndësishme e logaritmeve! Ajo e kthen shumëzimin në mbledhje.</p>
+            
+            <p><strong>Provim:</strong></p>
+            <p>Le të jetë \(\log_a(x) = m\) dhe \(\log_a(y) = n\)</p>
+            <p>Atëherë \(a^m = x\) dhe \(a^n = y\)</p>
+            <p>\(xy = a^m \cdot a^n = a^{m+n}\)</p>
+            <p>Pra \(\log_a(xy) = m + n = \log_a(x) + \log_a(y)\) ✓</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log_2(8 \cdot 4) = \log_2(8) + \log_2(4) = 3 + 2 = 5\)</p>
+            <p>Verifikimi: \(\log_2(32) = 5\) ✓</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 3: Logaritmi i Herësit</h4>
+            <div class="formula">
+                $$\log_a\left(\frac{x}{y}\right) = \log_a(x) - \log_a(y)$$
+            </div>
+            <p><strong>Shpjegim:</strong> Logaritmi i një herësi është ndryshimi i logaritmeve.</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log_2(32/4) = \log_2(32) - \log_2(4) = 5 - 2 = 3\)</p>
+            <p>Verifikimi: \(\log_2(8) = 3\) ✓</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 4: Logaritmi i Fuqisë</h4>
+            <div class="formula">
+                $$\log_a(x^n) = n \cdot \log_a(x)$$
+            </div>
+            <p><strong>Shpjegim:</strong> Logaritmi i një fuqie është eksponenti shumëzuar me logaritmin e bazës.</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log_2(8^3) = 3 \cdot \log_2(8) = 3 \cdot 3 = 9\)</p>
+            <p>Verifikimi: \(\log_2(512) = 9\) (sepse \(2^9 = 512\)) ✓</p>
+            
+            <p><strong>Raste të veçanta:</strong></p>
+            <p>\(\log(x^2) = 2\log(x)\)</p>
+            <p>\(\log(\sqrt{x}) = \log(x^{1/2}) = \frac{1}{2}\log(x)\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 5: Logaritmi i Rrënjës</h4>
+            <div class="formula">
+                $$\log_a(\sqrt[n]{x}) = \frac{\log_a(x)}{n} = \frac{1}{n}\log_a(x)$$
+            </div>
+            <p><strong>Shpjegim:</strong> Kjo është rast i veçantë i Formulës 4, sepse \(\sqrt[n]{x} = x^{1/n}\)</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log_2(\sqrt[3]{8}) = \log_2(8)/3 = 3/3 = 1\)</p>
+            <p>Verifikimi: \(\sqrt[3]{8} = 2\), dhe \(\log_2(2) = 1\) ✓</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 6: Ndryshimi i Bazës (Shumë e Rëndësishme!)</h4>
+            <div class="formula">
+                $$\log_a(b) = \frac{\log_c(b)}{\log_c(a)}$$
+            </div>
+            <p>Ku \(c\) mund të jetë çfarëdo baze (zakonisht 10 ose \(e\))</p>
+            
+            <p><strong>Rast i veçantë:</strong></p>
+            <div class="formula">
+                $$\log_a(b) = \frac{1}{\log_b(a)}$$
+            </div>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>Llogaritni \(\log_5(20)\) duke përdorur logaritme dhjetore:</p>
+            <p>\(\log_5(20) = \frac{\log_{10}(20)}{\log_{10}(5)} = \frac{1.301}{0.699} \approx 1.861\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 7: Baza dhe Argumenti të Njëjtë</h4>
+            <div class="formula">
+                $$\log_a(a) = 1$$
+            </div>
+            <p><strong>Shpjegim:</strong> Logaritmi i bazës me vetveten është gjithmonë 1, sepse \(a^1 = a\)</p>
+            
+            <p><strong>Shembuj:</strong></p>
+            <p>\(\log_2(2) = 1\)</p>
+            <p>\(\log_{10}(10) = 1\)</p>
+            <p>\(\log_e(e) = \ln(e) = 1\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 8: Logaritmi i Njësisë</h4>
+            <div class="formula">
+                $$\log_a(1) = 0$$
+            </div>
+            <p><strong>Shpjegim:</strong> Logaritmi i 1 me çdo bazë është 0, sepse \(a^0 = 1\)</p>
+            
+            <p><strong>Shembuj:</strong></p>
+            <p>\(\log_2(1) = 0\)</p>
+            <p>\(\log_{10}(1) = 0\)</p>
+            <p>\(\ln(1) = 0\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 9: Formula e Anasjelltë 1</h4>
+            <div class="formula">
+                $$a^{\log_a(x)} = x$$
+            </div>
+            <p><strong>Shpjegim:</strong> Nëse aplikojmë eksponencialën me bazë \(a\) në logaritmin me bazë \(a\), marrim numrin origjinal.</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(2^{\log_2(5)} = 5\)</p>
+            <p>\(10^{\log_{10}(100)} = 100\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula 10: Formula e Anasjelltë 2</h4>
+            <div class="formula">
+                $$\log_a(a^x) = x$$
+            </div>
+            <p><strong>Shpjegim:</strong> Logaritmi i një fuqie të bazës është vetë eksponenti.</p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log_2(2^5) = 5\)</p>
+            <p>\(\ln(e^3) = 3\)</p>
+        </div>
+
+        <h3>Llojet e Logaritmeve</h3>
+
+        <div class="important">
+            <h4>1. Logaritmi Natyror (ln)</h4>
+            <div class="formula">
+                $$\ln(x) = \log_e(x)$$
+            </div>
+            <p>Ku \(e \approx 2.71828\ldots\) (konstanta e Euler-it)</p>
+            <p>Përdoret gjerësisht në kalkulus, fizikë dhe inxhinieri.</p>
+            
+            <h4>2. Logaritmi Dhjetor (log)</h4>
+            <div class="formula">
+                $$\log(x) = \log_{10}(x)$$
+            </div>
+            <p>Kur nuk specifikohet baza, zakonisht nënkuptohet baza 10.</p>
+            <p>Përdoret në shkencë për pH, decibel, etj.</p>
+            
+            <h4>3. Logaritmi Binar (lb)</h4>
+            <div class="formula">
+                $$\text{lb}(x) = \log_2(x)$$
+            </div>
+            <p>Përdoret në shkenca kompjuterike dhe teori informacioni.</p>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 1: Thjeshtim me Formula Logaritmesh</h4>
+            
+            <p>Thjeshtoni: \(\log_2(8) + \log_2(4) - \log_2(16)\)</p>
+            
+            <div class="solution">
+                <p><strong>Metoda 1: Duke llogaritur drejtpërdrejt</strong></p>
+                <p>Së pari, le të llogaritim çdo logaritëm veç e veç:</p>
+                <ul>
+                    <li>\(\log_2(8) = ?\) → Pyesim: \(2^? = 8\) → \(2^3 = 8\), pra \(\log_2(8) = 3\)</li>
+                    <li>\(\log_2(4) = ?\) → Pyesim: \(2^? = 4\) → \(2^2 = 4\), pra \(\log_2(4) = 2\)</li>
+                    <li>\(\log_2(16) = ?\) → Pyesim: \(2^? = 16\) → \(2^4 = 16\), pra \(\log_2(16) = 4\)</li>
+                </ul>
+                <p>Tani zëvendësojmë në shprehjen origjinale:</p>
+                <p>\(3 + 2 - 4 = 5 - 4 = 1\)</p>
+                
+                <p><strong>Metoda 2: Duke përdorur formulat e logaritmeve</strong></p>
+                <p>Kjo metodë është më elegante dhe na mëson të përdorim vetitë e logaritmeve:</p>
+                <p>
+                    \begin{align}
+                    &\log_2(8) + \log_2(4) - \log_2(16) \\
+                    &= \log_2(8 \cdot 4) - \log_2(16) \quad \text{[Vetia 2: Logaritmi i prodhimit]} \\
+                    &= \log_2(32) - \log_2(16) \\
+                    &= \log_2\left(\frac{32}{16}\right) \quad \text{[Vetia 3: Logaritmi i herësit]} \\
+                    &= \log_2(2) \\
+                    &= 1 \quad \text{[Vetia 7: } \log_a(a) = 1\text{]}
+                    \end{align}
+                </p>
+                <p><strong>Përfundim:</strong> Rezultati final është \(1\). Vëmë re që të dy metodat japin të njëjtin rezultat! ✓</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 2: Zgjidhja e Ekuacionit Logaritmik</h4>
+            
+            <p>Zgjidhni: \(\log_2(x) + \log_2(x - 2) = 3\)</p>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Kontrollimi i kushteve</strong></p>
+                <p>Para se të fillojmë, duhet të sigurohemi që logaritmet janë të përkufizuar:</p>
+                <ul>
+                    <li>Për \(\log_2(x)\): duhet \(x > 0\)</li>
+                    <li>Për \(\log_2(x-2)\): duhet \(x - 2 > 0\), pra \(x > 2\)</li>
+                </ul>
+                <p>Pra, zgjidhja duhet të jetë \(x > 2\).</p>
+                
+                <p><strong>Hapi 2: Kombinimi i logaritmeve</strong></p>
+                <p>Duke përdorur Vetinë 2 (logaritmi i prodhimit):</p>
+                <p>
+                    \begin{align}
+                    \log_2(x) + \log_2(x - 2) &= 3 \\
+                    \log_2[x \cdot (x - 2)] &= 3 \\
+                    \log_2[x(x - 2)] &= 3
+                    \end{align}
+                </p>
+                
+                <p><strong>Hapi 3: Kthimi në formë eksponenciale</strong></p>
+                <p>Duke përdorur përkufizimin bazë: nëse \(\log_a(b) = c\), atëherë \(a^c = b\):</p>
+                <p>
+                    \begin{align}
+                    \log_2[x(x - 2)] &= 3 \\
+                    2^3 &= x(x - 2) \\
+                    8 &= x^2 - 2x
+                    \end{align}
+                </p>
+                
+                <p><strong>Hapi 4: Zgjidhja e ekuacionit kuadratik</strong></p>
+                <p>Rikthejmë në formën standarde:</p>
+                <p>
+                    \begin{align}
+                    x^2 - 2x &= 8 \\
+                    x^2 - 2x - 8 &= 0
+                    \end{align}
+                </p>
+                <p>Faktorizojmë (ose përdorim formulën kuadratike):</p>
+                <p>Kërkojmë dy numra që shumëzohen për të dhënë \(-8\) dhe mblidhen për të dhënë \(-2\):</p>
+                <p>Numrat janë \(-4\) dhe \(+2\), pra:</p>
+                <p>\((x - 4)(x + 2) = 0\)</p>
+                <p>Zgjidhjet e mundshme: \(x = 4\) ose \(x = -2\)</p>
+                
+                <p><strong>Hapi 5: Verifikimi i kushteve</strong></p>
+                <p>Duhet të kontrollojmë cilat zgjidhje plotësojnë kushtin \(x > 2\):</p>
+                <ul>
+                    <li>\(x = 4\): \(4 > 2\) ✓ (e pranueshme)</li>
+                    <li>\(x = -2\): \(-2 \not> 2\) ✗ (nuk është e pranueshme)</li>
+                </ul>
+                
+                <p><strong>Hapi 6: Verifikimi në ekuacionin origjinal</strong></p>
+                <p>Le të verifikojmë \(x = 4\):</p>
+                <p>Ana e majtë: \(\log_2(4) + \log_2(4-2) = \log_2(4) + \log_2(2) = 2 + 1 = 3\)</p>
+                <p>Ana e djathtë: \(3\)</p>
+                <p>Ana e majtë = Ana e djathtë ✓</p>
+                
+                <p>Le të verifikojmë pse \(x = -2\) nuk funksionon:</p>
+                <p>\(\log_2(-2)\) nuk është i përkufizuar sepse nuk mund të kemi logaritëm të një numri negativ!</p>
+                
+                <p><strong>Zgjidhja Finale:</strong> \(x = 4\)</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 3: Zgjidhja e Ekuacionit me Baza të Ndryshme</h4>
+            
+            <p>Zgjidhni: log₂(x) = log₄(16)</p>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Llogaritja e log₄(16)</strong></p>
+                <p>log₄(16) = log₄(4²) = 2  [Formula 4]</p>
+                
+                <p><strong>Hapi 2: Zgjidhja</strong></p>
+                <p>log₂(x) = 2</p>
+                <p>x = 2² = 4</p>
+                
+                <p><strong>Ose me ndryshim baze:</strong></p>
+                <p>log₄(16) = log₂(16) / log₂(4) = 4/2 = 2</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 4: Thjeshtim Kompleks</h4>
+            
+            <p>Thjeshtoni: log(x³√y / z²)</p>
+            
+            <div class="solution">
+                <p>log(x³√y / z²)</p>
+                <p>= log(x³√y) - log(z²)  [Formula 3]</p>
+                <p>= log(x³) + log(√y) - log(z²)  [Formula 2]</p>
+                <p>= 3log(x) + log(y^(1/2)) - 2log(z)  [Formula 4]</p>
+                <p>= 3log(x) + (1/2)log(y) - 2log(z)  [Formula 4]</p>
+                <p>= <strong>3log(x) + 0.5log(y) - 2log(z)</strong></p>
+            </div>
+        </div>
+
+        <h3>Mosbarazime me Logaritme</h3>
+
+        <div class="warning">
+            <h4>⚠️ Kujdes me Mosbarazimet!</h4>
+            
+            <p><strong>Për baza \(a > 1\):</strong></p>
+            <div class="formula">
+                $$\log_a(x) > \log_a(y) \quad \Leftrightarrow \quad x > y$$
+            </div>
+            <p>Funksioni logaritmik është rritës (increasing).</p>
+            
+            <p><strong>Për baza \(0 < a < 1\):</strong></p>
+            <div class="formula">
+                $$\log_a(x) > \log_a(y) \quad \Leftrightarrow \quad x < y$$
+            </div>
+            <p>Funksioni logaritmik është zbritës (decreasing). <strong>Shenja ndryshon!</strong></p>
+            
+            <p><strong>Shembull:</strong></p>
+            <p>\(\log_2(8) > \log_2(4)\) sepse \(8 > 4\) (baza \(2 > 1\)) ✓</p>
+            <p>\(\log_{0.5}(8) < \log_{0.5}(4)\) sepse \(8 > 4\) (baza \(0.5 < 1\)) ✓</p>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Thjeshtoni: log₅(125) + log₅(25) - log₅(625)</li>
+                <li>Zgjidhni: log₃(x) + log₃(x+2) = 1</li>
+                <li>Zgjidhni: log₂(x-1) + log₂(x+1) = 3</li>
+                <li>Thjeshtoni: ln(e³x²)</li>
+                <li>Zgjidhni: log(x) + log(x-9) = 1</li>
+                <li>Llogaritni log₈(64) pa makinë llogaritëse</li>
+                <li>Provoni që logₐ(b) · logb(c) = logₐ(c)</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- TEMA 5 -->
+        <h2 id="tema5">5. Matricat dhe Percaktorët</h2>
+
+        <div class="definition">
+            <h3>Përkufizimi</h3>
+            <p><strong>Matrica</strong> është një tabelë drejtkëndore e numrave të renditura në rreshta dhe kolona. Matricat janë mjete themelore në algjebër lineare dhe kanë aplikime të gjera në fizikë, inxhinieri, ekonomi, shkenca kompjuterike dhe fusha të tjera.</p>
+            
+            <div class="formula">
+                $$A = \begin{bmatrix} 
+                a_{11} & a_{12} & a_{13} & \cdots & a_{1n} \\
+                a_{21} & a_{22} & a_{23} & \cdots & a_{2n} \\
+                a_{31} & a_{32} & a_{33} & \cdots & a_{3n} \\
+                \vdots & \vdots & \vdots & \ddots & \vdots \\
+                a_{m1} & a_{m2} & a_{m3} & \cdots & a_{mn}
+                \end{bmatrix}_{m \times n}$$
+            </div>
+            
+            <p>Ku \(a_{ij}\) është elementi në rreshtin \(i\) dhe kolonën \(j\).</p>
+            <p>Dimensioni i matricës është \(m \times n\), ku \(m\) është numri i rreshtave dhe \(n\) është numri i kolonave.</p>
+        </div>
+
+        <h3>Llojet e Matricave</h3>
+
+        <div class="important">
+            <h4>1. Matrica Katrorë</h4>
+            <p>Matrica ku \(m = n\) (numri i rreshtave është i barabartë me numrin e kolonave)</p>
+            <div class="formula">
+                $$A_{3 \times 3} = \begin{bmatrix} 
+                a_{11} & a_{12} & a_{13} \\
+                a_{21} & a_{22} & a_{23} \\
+                a_{31} & a_{32} & a_{33}
+                \end{bmatrix}$$
+            </div>
+
+            <h4>2. Matrica Rreshti</h4>
+            <p>Matrica \(1 \times n\) (vetëm një rresht)</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} a_1 & a_2 & a_3 & \cdots & a_n \end{bmatrix}$$
+            </div>
+
+            <h4>3. Matrica Kolonë</h4>
+            <p>Matrica \(m \times 1\) (vetëm një kolonë)</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} a_1 \\ a_2 \\ a_3 \\ \vdots \\ a_m \end{bmatrix}$$
+            </div>
+
+            <h4>4. Matrica Identitete (Njësi)</h4>
+            <p>Matrica katrorë me 1 në diagonale kryesore dhe 0 kudo tjetër:</p>
+            <div class="formula">
+                $$I_3 = \begin{bmatrix} 
+                1 & 0 & 0 \\
+                0 & 1 & 0 \\
+                0 & 0 & 1
+                \end{bmatrix}$$
+            </div>
+            <p>Vetia: \(A \cdot I = I \cdot A = A\)</p>
+
+            <h4>5. Matrica Zero (Null)</h4>
+            <p>Të gjithë elementet janë 0:</p>
+            <div class="formula">
+                $$O = \begin{bmatrix} 
+                0 & 0 & 0 \\
+                0 & 0 & 0
+                \end{bmatrix}_{2 \times 3}$$
+            </div>
+
+            <h4>6. Matrica Diagonale</h4>
+            <p>Matrica katrorë me elemente jo-zero vetëm në diagonale:</p>
+            <div class="formula">
+                $$D = \begin{bmatrix} 
+                d_1 & 0 & 0 \\
+                0 & d_2 & 0 \\
+                0 & 0 & d_3
+                \end{bmatrix}$$
+            </div>
+
+            <h4>7. Matrica Trekëndore Sipër</h4>
+            <p>Të gjitha elementet nën diagonale janë 0:</p>
+            <div class="formula">
+                $$U = \begin{bmatrix} 
+                a_{11} & a_{12} & a_{13} \\
+                0 & a_{22} & a_{23} \\
+                0 & 0 & a_{33}
+                \end{bmatrix}$$
+            </div>
+
+            <h4>8. Matrica Trekëndore Poshtë</h4>
+            <p>Të gjitha elementet mbi diagonale janë 0:</p>
+            <div class="formula">
+                $$L = \begin{bmatrix} 
+                a_{11} & 0 & 0 \\
+                a_{21} & a_{22} & 0 \\
+                a_{31} & a_{32} & a_{33}
+                \end{bmatrix}$$
+            </div>
+
+            <h4>9. Matrica Simetrike</h4>
+            <p>Matrica ku \(A = A^T\) (pra \(a_{ij} = a_{ji}\) për të gjitha \(i, j\)):</p>
+            <div class="formula">
+                $$S = \begin{bmatrix} 
+                1 & 2 & 3 \\
+                2 & 4 & 5 \\
+                3 & 5 & 6
+                \end{bmatrix}$$
+            </div>
+
+            <h4>10. Matrica Antisimetrike</h4>
+            <p>Matrica ku \(A = -A^T\) (pra \(a_{ij} = -a_{ji}\), diagonalja është 0):</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} 
+                0 & 2 & -3 \\
+                -2 & 0 & 5 \\
+                3 & -5 & 0
+                \end{bmatrix}$$
+            </div>
+        </div>
+
+        <h3>Veprimet me Matrica</h3>
+
+        <div class="theorem">
+            <h4>1. Barazimi</h4>
+            <p>Dy matrica \(A\) dhe \(B\) janë të barabarta nëse:</p>
+            <ul>
+                <li>Kanë të njëjtin dimension</li>
+                <li>Të gjithë elementet përkatëse janë të barabartë: \(a_{ij} = b_{ij}\)</li>
+            </ul>
+        </div>
+
+        <div class="theorem">
+            <h4>2. Transpozimi</h4>
+            <p>Transpozimi i matricës \(A\) (shënohet \(A^T\)) fitohet duke shkëmbyer rreshtat me kolonat:</p>
+            <div class="formula">
+                $$\text{Nëse } A = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}_{2 \times 3}, \quad \text{atëherë } A^T = \begin{bmatrix} 1 & 4 \\ 2 & 5 \\ 3 & 6 \end{bmatrix}_{3 \times 2}$$
+            </div>
+            <p><strong>Vetitë e transpozimit:</strong></p>
+            <ul>
+                <li>\((A^T)^T = A\)</li>
+                <li>\((A + B)^T = A^T + B^T\)</li>
+                <li>\((kA)^T = kA^T\)</li>
+                <li>\((AB)^T = B^T A^T\) (renditja ndryshon!)</li>
+            </ul>
+        </div>
+
+        <div class="theorem">
+            <h4>3. Mbledhja dhe Zbritja</h4>
+            <p>Mbledhja/zbritja bëhet vetëm për matrica të së njëjtës dimension:</p>
+            <div class="formula">
+                $$A \pm B = [a_{ij}] \pm [b_{ij}] = [a_{ij} \pm b_{ij}]$$
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull: Mbledhja e Matricave</h4>
+            <div class="solution">
+                <p>Le të mbledhim:</p>
+                <div class="formula">
+                    $$A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$$
+                </div>
+                <p>Mbledhim element për element:</p>
+                <div class="formula">
+                    $$A + B = \begin{bmatrix} 1+5 & 2+6 \\ 3+7 & 4+8 \end{bmatrix} = \begin{bmatrix} 6 & 8 \\ 10 & 12 \end{bmatrix}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>4. Shumëzimi me Skalar</h4>
+            <p>Shumëzimi i matricës me një numër:</p>
+            <div class="formula">
+                $$k \cdot A = k \cdot [a_{ij}] = [k \cdot a_{ij}]$$
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull: Shumëzimi me Skalar</h4>
+            <div class="solution">
+                <div class="formula">
+                    $$3 \cdot \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} = \begin{bmatrix} 3 \cdot 1 & 3 \cdot 2 \\ 3 \cdot 3 & 3 \cdot 4 \end{bmatrix} = \begin{bmatrix} 3 & 6 \\ 9 & 12 \end{bmatrix}$$
+                </div>
+            </div>
+        </div>
+
+        <h3>Percaktorët (Determinantet)</h3>
+
+        <div class="definition">
+            <h3>Përkufizimi</h3>
+            <p><strong>Percaktori</strong> (determinanti) është një numër që i shoqërohet çdo matricë katrorë. Ai jep informacion të rëndësishëm për matricën, si p.sh. nëse matrica ka invers ose jo.</p>
+            <p>Shënohet: \(\det(A)\) ose \(|A|\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Percaktori 2×2</h4>
+            <p>Për matricën:</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$$
+            </div>
+            <p>Percaktori është:</p>
+            <div class="formula">
+                $$\det(A) = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$$
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar: Percaktori 2×2</h4>
+            <p>Llogaritni percaktorin e matricës:</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} 3 & 2 \\ 4 & 5 \end{bmatrix}$$
+            </div>
+            <div class="solution">
+                <p><strong>Hapi 1: Identifikimi i elementeve</strong></p>
+                <ul>
+                    <li>\(a = 3\) (element në rreshtin 1, kolonën 1)</li>
+                    <li>\(b = 2\) (element në rreshtin 1, kolonën 2)</li>
+                    <li>\(c = 4\) (element në rreshtin 2, kolonën 1)</li>
+                    <li>\(d = 5\) (element në rreshtin 2, kolonën 2)</li>
+                </ul>
+                
+                <p><strong>Hapi 2: Aplikimi i formulës</strong></p>
+                <div class="formula">
+                    $$\det(A) = ad - bc$$
+                </div>
+                
+                <p><strong>Hapi 3: Zëvendësimi</strong></p>
+                <div class="formula">
+                    \begin{align}
+                    \det(A) &= (3)(5) - (2)(4) \\
+                    &= 15 - 8 \\
+                    &= 7
+                    \end{align}
+                </div>
+                
+                <p><strong>Përfundim:</strong> \(\det(A) = 7\)</p>
+                <p>Meqë \(\det(A) \neq 0\), matrica \(A\) ka invers (është e invertueshme).</p>
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>Percaktori 3×3 (Rregulla e Sarrus)</h4>
+            <p>Për matricën:</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} 
+                a_{11} & a_{12} & a_{13} \\
+                a_{21} & a_{22} & a_{23} \\
+                a_{31} & a_{32} & a_{33}
+                \end{bmatrix}$$
+            </div>
+            <p>Percaktori llogaritet si:</p>
+            <div class="formula">
+                \begin{align}
+                \det(A) = &a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} \\
+                          &- a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}
+                \end{align}
+            </div>
+            
+            <div class="note">
+                <p><strong>Mënyra vizuale (Rregulla e Sarrus):</strong></p>
+                <ul>
+                    <li><strong>Diagonalet pozitive (→ ↘):</strong> Prodhimi i tre elementeve në diagonalet nga lart-majtas në poshtë-djathtas</li>
+                    <li><strong>Diagonalet negative (← ↙):</strong> Prodhimi i tre elementeve në diagonalet nga lart-djathtas në poshtë-majtas (me shenjë minus)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar: Percaktori 3×3</h4>
+            <p>Llogaritni:</p>
+            <div class="formula">
+                $$\det\begin{bmatrix} 
+                1 & 2 & 3 \\
+                0 & 1 & 4 \\
+                0 & 5 & 2
+                \end{bmatrix}$$
+            </div>
+            <div class="solution">
+                <p><strong>Metoda e Sarrus:</strong></p>
+                <p><em>Diagonalet pozitive:</em></p>
+                <ul>
+                    <li>Diagonale 1: \(1 \cdot 1 \cdot 2 = 2\)</li>
+                    <li>Diagonale 2: \(2 \cdot 4 \cdot 0 = 0\)</li>
+                    <li>Diagonale 3: \(3 \cdot 0 \cdot 5 = 0\)</li>
+                </ul>
+                <p>Shuma e diagonaleve pozitive: \(2 + 0 + 0 = 2\)</p>
+                
+                <p><em>Diagonalet negative:</em></p>
+                <ul>
+                    <li>Diagonale 1: \(3 \cdot 1 \cdot 0 = 0\)</li>
+                    <li>Diagonale 2: \(1 \cdot 4 \cdot 5 = 20\)</li>
+                    <li>Diagonale 3: \(2 \cdot 0 \cdot 2 = 0\)</li>
+                </ul>
+                <p>Shuma e diagonaleve negative: \(0 + 20 + 0 = 20\)</p>
+                
+                <p><strong>Rezultati final:</strong></p>
+                <div class="formula">
+                    $$\det(A) = 2 - 20 = -18$$
+                </div>
+            </div>
+        </div>
+
+        <h3>Vetitë e Percaktorëve</h3>
+
+        <div class="important">
+            <h4>7 Vetitë Kryesore</h4>
+            <ol>
+                <li><strong>Transpozimi:</strong> \(\det(A) = \det(A^T)\)</li>
+                <li><strong>Rreshti/Kolona zero:</strong> Nëse një rresht ose kolonë është zero, \(\det(A) = 0\)</li>
+                <li><strong>Rreshta/Kolona të barabarta:</strong> Nëse dy rreshta (ose kolona) janë të barabarta, \(\det(A) = 0\)</li>
+                <li><strong>Shkëmbimi:</strong> Nëse shkëmbejmë dy rreshta (ose kolona), percaktori ndryshon shenjë</li>
+                <li><strong>Shumëzimi me skalar:</strong> \(\det(kA) = k^n \det(A)\) për matricë \(n \times n\)</li>
+                <li><strong>Prodhimi:</strong> \(\det(AB) = \det(A) \cdot \det(B)\)</li>
+                <li><strong>Inversi:</strong> \(\det(A^{-1}) = \frac{1}{\det(A)}\) (nëse \(\det(A) \neq 0\))</li>
+            </ol>
+        </div>
+
+        <h3>Kofaktorët dhe Zhvillimi</h3>
+
+        <div class="theorem">
+            <h4>Minori dhe Kofaktori</h4>
+            <p><strong>Minori</strong> \(M_{ij}\) i elementit \(a_{ij}\) është percaktori i matricës që mbetet kur fshihet rreshti \(i\) dhe kolona \(j\).</p>
+            <p><strong>Kofaktori</strong> \(C_{ij}\) llogaritet si:</p>
+            <div class="formula">
+                $$C_{ij} = (-1)^{i+j} \cdot M_{ij}$$
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>Zhvillimi sipas Rreshtit/Kolonës</h4>
+            <p>Percaktori mund të llogaritet duke zgjeruar sipas çdo rreshti ose kolone:</p>
+            <div class="formula">
+                $$\det(A) = \sum_{j=1}^{n} a_{ij} C_{ij} \quad \text{(zhvillim sipas rreshtit } i\text{)}$$
+            </div>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Llogaritni \(\det\begin{bmatrix} 5 & 3 \\ 2 & 4 \end{bmatrix}\)</li>
+                <li>Llogaritni \(\det\begin{bmatrix} 2 & 1 & 3 \\ 0 & 4 & 1 \\ 0 & 0 & 5 \end{bmatrix}\)</li>
+                <li>Nëse \(\det(A) = 5\) dhe \(\det(B) = 3\), gjeni \(\det(AB)\)</li>
+                <li>Provoni që për matricën diagonale, percaktori është prodhimi i elementeve në diagonale</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- TEMA 6 -->
+        <h2 id="tema6">6. Shumëzimi i Matricave</h2>
+
+        <div class="definition">
+            <h3>Kushti i Shumëzimit</h3>
+            <p>Matrica \(A\) me dimension \(m \times n\) mund të shumëzohet me matricën \(B\) me dimension \(p \times q\) <strong>vetëm nëse</strong> \(n = p\).</p>
+            <p>Rezultati do të jetë matrica \(C\) me dimension \(m \times q\).</p>
+            <div class="formula">
+                $$A_{m \times n} \cdot B_{n \times q} = C_{m \times q}$$
+            </div>
+            <p>Me fjalë të tjera: <strong>Numri i kolonave të \(A\) duhet të jetë i barabartë me numrin e rreshtave të \(B\)</strong>.</p>
+        </div>
+
+        <div class="theorem">
+            <h3>Formula e Shumëzimit</h3>
+            <p>Nëse \(C = A \cdot B\), atëherë elementi \(c_{ij}\) llogaritet si:</p>
+            <div class="formula">
+                $$c_{ij} = \sum_{k=1}^{n} a_{ik} \cdot b_{kj}$$
+            </div>
+            <p>Kjo do të thotë: elementi në rreshtin \(i\) dhe kolonën \(j\) të \(C\) është <strong>prodhimi skalar</strong> i rreshtit \(i\) të \(A\) me kolonën \(j\) të \(B\).</p>
+        </div>
+
+        <div class="important">
+            <h3>Algoritmi Hap pas Hapi</h3>
+            <p>Për të gjetur elementin \(c_{ij}\) të matricës \(C = A \cdot B\):</p>
+            <ol class="steps">
+                <li>Merrni rreshtin \(i\) të matricës \(A\)</li>
+                <li>Merrni kolonën \(j\) të matricës \(B\)</li>
+                <li>Shumëzoni elementet përkatëse (element për element)</li>
+                <li>Mbledhni të gjitha produktet</li>
+            </ol>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 1: Shumëzimi 2×2</h4>
+            <p>Llogaritni \(C = A \cdot B\) ku:</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$$
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Verifikimi i kushtit</strong></p>
+                <p>\(A\) është \(2 \times 2\) dhe \(B\) është \(2 \times 2\)</p>
+                <p>Numri i kolonave të \(A\) (2) = Numri i rreshtave të \(B\) (2) ✓</p>
+                <p>Rezultati do të jetë matrica \(2 \times 2\)</p>
+                
+                <p><strong>Hapi 2: Llogaritja e \(c_{11}\)</strong></p>
+                <p>Rreshti 1 i \(A\): \([1, 2]\)</p>
+                <p>Kolona 1 e \(B\): \(\begin{bmatrix} 5 \\ 7 \end{bmatrix}\)</p>
+                <p>\(c_{11} = 1 \cdot 5 + 2 \cdot 7 = 5 + 14 = 19\)</p>
+                
+                <p><strong>Hapi 3: Llogaritja e \(c_{12}\)</strong></p>
+                <p>Rreshti 1 i \(A\): \([1, 2]\)</p>
+                <p>Kolona 2 e \(B\): \(\begin{bmatrix} 6 \\ 8 \end{bmatrix}\)</p>
+                <p>\(c_{12} = 1 \cdot 6 + 2 \cdot 8 = 6 + 16 = 22\)</p>
+                
+                <p><strong>Hapi 4: Llogaritja e \(c_{21}\)</strong></p>
+                <p>Rreshti 2 i \(A\): \([3, 4]\)</p>
+                <p>Kolona 1 e \(B\): \(\begin{bmatrix} 5 \\ 7 \end{bmatrix}\)</p>
+                <p>\(c_{21} = 3 \cdot 5 + 4 \cdot 7 = 15 + 28 = 43\)</p>
+                
+                <p><strong>Hapi 5: Llogaritja e \(c_{22}\)</strong></p>
+                <p>Rreshti 2 i \(A\): \([3, 4]\)</p>
+                <p>Kolona 2 e \(B\): \(\begin{bmatrix} 6 \\ 8 \end{bmatrix}\)</p>
+                <p>\(c_{22} = 3 \cdot 6 + 4 \cdot 8 = 18 + 32 = 50\)</p>
+                
+                <p><strong>Rezultati Final:</strong></p>
+                <div class="formula">
+                    $$C = A \cdot B = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 2: Shumëzimi 2×3 me 3×2</h4>
+            <p>Llogaritni \(C = A \cdot B\) ku:</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}_{2 \times 3}, \quad B = \begin{bmatrix} 7 & 8 \\ 9 & 10 \\ 11 & 12 \end{bmatrix}_{3 \times 2}$$
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Verifikimi</strong></p>
+                <p>\(A_{2 \times 3} \cdot B_{3 \times 2} = C_{2 \times 2}\)</p>
+                <p>Numri i kolonave të \(A\) (3) = Numri i rreshtave të \(B\) (3) ✓</p>
+                
+                <p><strong>Hapi 2: Llogaritja e \(c_{11}\)</strong></p>
+                <p>Rreshti 1 i \(A\) × Kolona 1 e \(B\):</p>
+                <div class="formula">
+                    \begin{align}
+                    c_{11} &= 1 \cdot 7 + 2 \cdot 9 + 3 \cdot 11 \\
+                           &= 7 + 18 + 33 \\
+                           &= 58
+                    \end{align}
+                </div>
+                
+                <p><strong>Hapi 3: Llogaritja e \(c_{12}\)</strong></p>
+                <p>Rreshti 1 i \(A\) × Kolona 2 e \(B\):</p>
+                <div class="formula">
+                    \begin{align}
+                    c_{12} &= 1 \cdot 8 + 2 \cdot 10 + 3 \cdot 12 \\
+                           &= 8 + 20 + 36 \\
+                           &= 64
+                    \end{align}
+                </div>
+                
+                <p><strong>Hapi 4: Llogaritja e \(c_{21}\)</strong></p>
+                <p>Rreshti 2 i \(A\) × Kolona 1 e \(B\):</p>
+                <div class="formula">
+                    \begin{align}
+                    c_{21} &= 4 \cdot 7 + 5 \cdot 9 + 6 \cdot 11 \\
+                           &= 28 + 45 + 66 \\
+                           &= 139
+                    \end{align}
+                </div>
+                
+                <p><strong>Hapi 5: Llogaritja e \(c_{22}\)</strong></p>
+                <p>Rreshti 2 i \(A\) × Kolona 2 e \(B\):</p>
+                <div class="formula">
+                    \begin{align}
+                    c_{22} &= 4 \cdot 8 + 5 \cdot 10 + 6 \cdot 12 \\
+                           &= 32 + 50 + 72 \\
+                           &= 154
+                    \end{align}
+                </div>
+                
+                <p><strong>Rezultati Final:</strong></p>
+                <div class="formula">
+                    $$C = \begin{bmatrix} 58 & 64 \\ 139 & 154 \end{bmatrix}$$
+                </div>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull 3: Matrica me Vektor Kolonë</h4>
+            <p>Llogaritni:</p>
+            <div class="formula">
+                $$\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix} \cdot \begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix}$$
+            </div>
+            
+            <div class="solution">
+                <p><strong>Dimensionet:</strong> \(2 \times 3\) me \(3 \times 1\) = rezultati është \(2 \times 1\)</p>
+                
+                <p><strong>Elementi i parë:</strong></p>
+                <div class="formula">
+                    $$1 \cdot 2 + 2 \cdot 1 + 3 \cdot 3 = 2 + 2 + 9 = 13$$
+                </div>
+                
+                <p><strong>Elementi i dytë:</strong></p>
+                <div class="formula">
+                    $$4 \cdot 2 + 5 \cdot 1 + 6 \cdot 3 = 8 + 5 + 18 = 31$$
+                </div>
+                
+                <p><strong>Rezultati:</strong></p>
+                <div class="formula">
+                    $$\begin{bmatrix} 13 \\ 31 \end{bmatrix}$$
+                </div>
+            </div>
+        </div>
+
+        <h3>Vetitë e Shumëzimit të Matricave</h3>
+
+        <div class="important">
+            <h4>Vetitë që VLEJNË ✓</h4>
+            
+            <p><strong>1. Asocativiteti:</strong></p>
+            <div class="formula">
+                $$(A \cdot B) \cdot C = A \cdot (B \cdot C)$$
+            </div>
+            
+            <p><strong>2. Distributiviteti:</strong></p>
+            <div class="formula">
+                \begin{align}
+                A \cdot (B + C) &= A \cdot B + A \cdot C \\
+                (A + B) \cdot C &= A \cdot C + B \cdot C
+                \end{align}
+            </div>
+            
+            <p><strong>3. Shumëzimi me skalar:</strong></p>
+            <div class="formula">
+                $$(kA) \cdot B = k(A \cdot B) = A \cdot (kB)$$
+            </div>
+            
+            <p><strong>4. Transpozimi i produktit:</strong></p>
+            <div class="formula">
+                $$(A \cdot B)^T = B^T \cdot A^T$$
+            </div>
+            <p>(Vërehet që renditja ndryshon!)</p>
+            
+            <p><strong>5. Matrica identitete:</strong></p>
+            <div class="formula">
+                $$A \cdot I = I \cdot A = A$$
+            </div>
+            
+            <p><strong>6. Matrica zero:</strong></p>
+            <div class="formula">
+                $$A \cdot O = O \cdot A = O$$
+            </div>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ KUJDES: Shumëzimi NUK është Komutativ!</h4>
+            <div class="formula">
+                $$A \cdot B \neq B \cdot A \quad \text{(në përgjithësi)}$$
+            </div>
+            <p>Kjo është një nga gabimet më të shpeshta! Renditja e matricave në shumëzim është shumë e rëndësishme.</p>
+            
+            <p><strong>Shembull që tregon se \(AB \neq BA\):</strong></p>
+            <div class="formula">
+                $$A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$$
+            </div>
+            <p>
+                \(AB = \begin{bmatrix} 2 & 1 \\ 4 & 3 \end{bmatrix}\), por 
+                \(BA = \begin{bmatrix} 3 & 4 \\ 1 & 2 \end{bmatrix}\)
+            </p>
+            <p>Qartë \(AB \neq BA\)!</p>
+        </div>
+
+        <h3>Fuqitë e Matricave</h3>
+
+        <div class="theorem">
+            <p>Për matricë katrorë \(A\):</p>
+            <div class="formula">
+                \begin{align}
+                A^0 &= I \\
+                A^1 &= A \\
+                A^2 &= A \cdot A \\
+                A^3 &= A \cdot A \cdot A \\
+                A^n &= \underbrace{A \cdot A \cdot \ldots \cdot A}_{n \text{ herë}}
+                \end{align}
+            </div>
+            <p><strong>Vetia:</strong> \(A^m \cdot A^n = A^{m+n}\)</p>
+        </div>
+
+        <h3>Matrica e Anasjelltë (Inversi)</h3>
+
+        <div class="definition">
+            <p>Matrica \(A^{-1}\) është anasjelltja (inversi) e \(A\) nëse:</p>
+            <div class="formula">
+                $$A \cdot A^{-1} = A^{-1} \cdot A = I$$
+            </div>
+            <p><strong>Kushti për ekzistencë:</strong> \(A\) ka invers vetëm nëse \(\det(A) \neq 0\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Formula për Matricë 2×2</h4>
+            <p>Nëse \(A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}\) dhe \(\det(A) = ad - bc \neq 0\), atëherë:</p>
+            <div class="formula">
+                $$A^{-1} = \frac{1}{\det(A)} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} = \frac{1}{ad-bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$$
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar: Gjetja e Inversit</h4>
+            <p>Gjeni inversin e matricës:</p>
+            <div class="formula">
+                $$A = \begin{bmatrix} 3 & 2 \\ 4 & 5 \end{bmatrix}$$
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Llogaritja e determinantit</strong></p>
+                <div class="formula">
+                    $$\det(A) = 3 \cdot 5 - 2 \cdot 4 = 15 - 8 = 7$$
+                </div>
+                <p>Meqë \(\det(A) = 7 \neq 0\), inversi ekziston ✓</p>
+                
+                <p><strong>Hapi 2: Shkëmbimi dhe ndryshimi i shenjave</strong></p>
+                <p>Shkëmbejmë elementet e diagonales kryesore dhe ndryshojmë shenjat e diagonales sekondare:</p>
+                <div class="formula">
+                    $$\begin{bmatrix} 3 & 2 \\ 4 & 5 \end{bmatrix} \rightarrow \begin{bmatrix} 5 & -2 \\ -4 & 3 \end{bmatrix}$$
+                </div>
+                
+                <p><strong>Hapi 3: Pjesëtimi me determinantin</strong></p>
+                <div class="formula">
+                    $$A^{-1} = \frac{1}{7} \begin{bmatrix} 5 & -2 \\ -4 & 3 \end{bmatrix} = \begin{bmatrix} 5/7 & -2/7 \\ -4/7 & 3/7 \end{bmatrix}$$
+                </div>
+                
+                <p><strong>Hapi 4: Verifikimi</strong></p>
+                <p>Le të verifikojmë që \(A \cdot A^{-1} = I\):</p>
+                <div class="formula">
+                    \begin{align}
+                    A \cdot A^{-1} &= \begin{bmatrix} 3 & 2 \\ 4 & 5 \end{bmatrix} \cdot \begin{bmatrix} 5/7 & -2/7 \\ -4/7 & 3/7 \end{bmatrix} \\
+                    &= \begin{bmatrix} (15-8)/7 & (-6+6)/7 \\ (20-20)/7 & (-8+15)/7 \end{bmatrix} \\
+                    &= \begin{bmatrix} 7/7 & 0/7 \\ 0/7 & 7/7 \end{bmatrix} \\
+                    &= \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I \quad ✓
+                    \end{align}
+                </div>
+            </div>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Llogaritni \(\begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix} \cdot \begin{bmatrix} 1 & 4 \\ 2 & 1 \end{bmatrix}\)</li>
+                <li>A është e mundur të shumëzoni matricën \(3 \times 2\) me matricën \(3 \times 4\)? Pse?</li>
+                <li>Gjeni inversin e \(\begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}\)</li>
+                <li>Nëse \(A = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}\), llogaritni \(A^3\)</li>
+                <li>Provoni që \((AB)^T = B^T A^T\) për matrica \(2 \times 2\)</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- TEMA 7 -->
+        <h2 id="tema7">7. Sistemi i Ekuacioneve Lineare</h2>
+
+        <div class="definition">
+            <h3>Përkufizimi</h3>
+            <p>Një <strong>sistem ekuacionesh lineare</strong> është një bashkësi ekuacionesh të shkallës së parë (lineare) me një ose më shumë të panjohura.</p>
+            <p>Qëllimi është të gjenden vlerat e të panjohurave që plotësojnë të gjithë ekuacionet njëkohësisht.</p>
+        </div>
+
+        <h3>Forma e Përgjithshme</h3>
+
+        <p>Sistem me \(m\) ekuacione dhe \(n\) të panjohura:</p>
+        <div class="formula">
+            \begin{align}
+            a_{11}x_1 + a_{12}x_2 + a_{13}x_3 + \cdots + a_{1n}x_n &= b_1 \\
+            a_{21}x_1 + a_{22}x_2 + a_{23}x_3 + \cdots + a_{2n}x_n &= b_2 \\
+            a_{31}x_1 + a_{32}x_2 + a_{33}x_3 + \cdots + a_{3n}x_n &= b_3 \\
+            &\vdots \\
+            a_{m1}x_1 + a_{m2}x_2 + a_{m3}x_3 + \cdots + a_{mn}x_n &= b_m
+            \end{align}
+        </div>
+
+        <h3>Forma Matricore</h3>
+
+        <div class="important">
+            <p>Çdo sistem linear mund të shkruhet në formë matricore:</p>
+            <div class="formula">
+                $$A \cdot \vec{x} = \vec{b}$$
+            </div>
+            <p>Ku:</p>
+            <ul>
+                <li>\(A = [a_{ij}]\) është <strong>matrica e koeficientëve</strong> (dimensioni \(m \times n\))</li>
+                <li>\(\vec{x} = [x_i]\) është <strong>vektori i të panjohurve</strong> (dimensioni \(n \times 1\))</li>
+                <li>\(\vec{b} = [b_i]\) është <strong>vektori i termave të lirë</strong> (dimensioni \(m \times 1\))</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <h4>Shembull: Konvertimi në Formë Matricore</h4>
+            <p>Sistemi:</p>
+            <div class="formula">
+                \begin{align}
+                2x + 3y &= 7 \\
+                4x + 5y &= 11
+                \end{align}
+            </div>
+            <p>Në formë matricore:</p>
+            <div class="formula">
+                $$\begin{bmatrix} 2 & 3 \\ 4 & 5 \end{bmatrix} \cdot \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 7 \\ 11 \end{bmatrix}$$
+            </div>
+        </div>
+
+        <h3>Llojet e Zgjidhjeve</h3>
+
+        <div class="theorem">
+            <p>Një sistem ekuacionesh lineare mund të ketë:</p>
+            <ol>
+                <li><strong>Zgjidhje të vetme:</strong> Ekziston saktësisht një zgjidhje (kur \(\det(A) \neq 0\) për sisteme katrorë)</li>
+                <li><strong>Pafundësisht zgjidhje:</strong> Sistemi ka numër të pafundëm zgjidhjesh (sistemi është i varur)</li>
+                <li><strong>Asnjë zgjidhje:</strong> Sistemi është i papajtueshëm (inconsistent)</li>
+            </ol>
+        </div>
+
+        <h3>5 Metodat e Zgjidhjes</h3>
+
+        <div class="theorem">
+            <h4>Metoda 1: Substitutimi</h4>
+            <p>Zgjidhim një ekuacion për një të panjohur, pastaj zëvendësojmë në ekuacionet e tjera.</p>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar: Metoda e Substitutimit</h4>
+            <p>Zgjidhni sistemin:</p>
+            <div class="formula">
+                \begin{align}
+                x + y &= 5 \\
+                2x - y &= 4
+                \end{align}
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Zgjidhim ekuacionin e parë për një të panjohur</strong></p>
+                <p>Nga ekuacioni i parë: \(x + y = 5\)</p>
+                <p>Zgjidhim për \(y\): \(y = 5 - x\)</p>
+                
+                <p><strong>Hapi 2: Zëvendësojmë në ekuacionin e dytë</strong></p>
+                <div class="formula">
+                    \begin{align}
+                    2x - y &= 4 \\
+                    2x - (5-x) &= 4 \\
+                    2x - 5 + x &= 4 \\
+                    3x - 5 &= 4 \\
+                    3x &= 9 \\
+                    x &= 3
+                    \end{align}
+                </div>
+                
+                <p><strong>Hapi 3: Gjejmë vlerën e \(y\)</strong></p>
+                <p>Zëvendësojmë \(x = 3\) në \(y = 5 - x\):</p>
+                <p>\(y = 5 - 3 = 2\)</p>
+                
+                <p><strong>Hapi 4: Verifikimi</strong></p>
+                <p>Ekuacioni 1: \(3 + 2 = 5\) ✓</p>
+                <p>Ekuacioni 2: \(2(3) - 2 = 6 - 2 = 4\) ✓</p>
+                
+                <p><strong>Zgjidhja:</strong> \((x, y) = (3, 2)\)</p>
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>Metoda 2: Eliminimi (Mbledhja)</h4>
+            <p>Shumëzojmë ekuacionet me konstante të përshtatshme dhe i mbledhim për të eleminuar një të panjohur.</p>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar: Metoda e Eliminimit</h4>
+            <p>Zgjidhni:</p>
+            <div class="formula">
+                \begin{align}
+                2x + 3y &= 13 \quad \cdots (1)\\
+                3x - 2y &= 3 \quad \cdots (2)
+                \end{align}
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Vendosim të eleminonim \(y\)</strong></p>
+                <p>Për ta bërë këtë, koeficientët e \(y\) duhet të jenë të barabartë (me shenja të ndryshme).</p>
+                <p>Koeficienti i \(y\) në (1) është 3, në (2) është -2.</p>
+                <p>PMNJ(3, 2) = 6, pra shumëzojmë:</p>
+                <ul>
+                    <li>Ekuacionin (1) me 2: \(4x + 6y = 26\)</li>
+                    <li>Ekuacionin (2) me 3: \(9x - 6y = 9\)</li>
+                </ul>
+                
+                <p><strong>Hapi 2: Mbledhim ekuacionet</strong></p>
+                <div class="formula">
+                    \begin{align}
+                    4x + 6y &= 26 \\
+                    9x - 6y &= 9 \\
+                    \hline
+                    13x + 0 &= 35 \\
+                    x &= \frac{35}{13}
+                    \end{align}
+                </div>
+                
+                <p><strong>Hapi 3: Gjejmë \(y\)</strong></p>
+                <p>Zëvendësojmë \(x = \frac{35}{13}\) në ekuacionin (1):</p>
+                <div class="formula">
+                    \begin{align}
+                    2 \cdot \frac{35}{13} + 3y &= 13 \\
+                    \frac{70}{13} + 3y &= 13 \\
+                    3y &= 13 - \frac{70}{13} \\
+                    3y &= \frac{169 - 70}{13} \\
+                    3y &= \frac{99}{13} \\
+                    y &= \frac{99}{39} = \frac{33}{13}
+                    \end{align}
+                </div>
+                
+                <p><strong>Zgjidhja:</strong> \(\left(\frac{35}{13}, \frac{33}{13}\right)\)</p>
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>Metoda 3: Rregulla e Kramerit (Cramer's Rule)</h4>
+            <p><strong>Kushti:</strong> \(\det(A) \neq 0\)</p>
+            <p>Formula:</p>
+            <div class="formula">
+                $$x_i = \frac{\det(A_i)}{\det(A)}$$
+            </div>
+            <p>Ku \(A_i\) është matrica \(A\) me kolonën \(i\) zëvendësuar nga vektori \(\vec{b}\).</p>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar: Rregulla e Kramerit</h4>
+            <p>Zgjidhni me rregullën e Kramerit:</p>
+            <div class="formula">
+                \begin{align}
+                2x + 3y &= 7 \\
+                4x + 5y &= 11
+                \end{align}
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Identifikimi i matricës \(A\) dhe vektorit \(\vec{b}\)</strong></p>
+                <div class="formula">
+                    $$A = \begin{bmatrix} 2 & 3 \\ 4 & 5 \end{bmatrix}, \quad \vec{b} = \begin{bmatrix} 7 \\ 11 \end{bmatrix}$$
+                </div>
+                
+                <p><strong>Hapi 2: Llogaritja e \(\det(A)\)</strong></p>
+                <div class="formula">
+                    $$\det(A) = \begin{vmatrix} 2 & 3 \\ 4 & 5 \end{vmatrix} = 2 \cdot 5 - 3 \cdot 4 = 10 - 12 = -2$$
+                </div>
+                <p>Meqë \(\det(A) = -2 \neq 0\), sistemi ka zgjidhje të vetme ✓</p>
+                
+                <p><strong>Hapi 3: Llogaritja e \(x\) (zëvendësojmë kolonën 1)</strong></p>
+                <p>Krijojmë \(A_x\) duke zëvendësuar kolonën e parë të \(A\) me \(\vec{b}\):</p>
+                <div class="formula">
+                    $$A_x = \begin{bmatrix} 7 & 3 \\ 11 & 5 \end{bmatrix}$$
+                </div>
+                <div class="formula">
+                    $$\det(A_x) = \begin{vmatrix} 7 & 3 \\ 11 & 5 \end{vmatrix} = 7 \cdot 5 - 3 \cdot 11 = 35 - 33 = 2$$
+                </div>
+                <div class="formula">
+                    $$x = \frac{\det(A_x)}{\det(A)} = \frac{2}{-2} = -1$$
+                </div>
+                
+                <p><strong>Hapi 4: Llogaritja e \(y\) (zëvendësojmë kolonën 2)</strong></p>
+                <p>Krijojmë \(A_y\) duke zëvendësuar kolonën e dytë të \(A\) me \(\vec{b}\):</p>
+                <div class="formula">
+                    $$A_y = \begin{bmatrix} 2 & 7 \\ 4 & 11 \end{bmatrix}$$
+                </div>
+                <div class="formula">
+                    $$\det(A_y) = \begin{vmatrix} 2 & 7 \\ 4 & 11 \end{vmatrix} = 2 \cdot 11 - 7 \cdot 4 = 22 - 28 = -6$$
+                </div>
+                <div class="formula">
+                    $$y = \frac{\det(A_y)}{\det(A)} = \frac{-6}{-2} = 3$$
+                </div>
+                
+                <p><strong>Hapi 5: Verifikimi</strong></p>
+                <p>Ekuacioni 1: \(2(-1) + 3(3) = -2 + 9 = 7\) ✓</p>
+                <p>Ekuacioni 2: \(4(-1) + 5(3) = -4 + 15 = 11\) ✓</p>
+                
+                <p><strong>Zgjidhja:</strong> \((x, y) = (-1, 3)\)</p>
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>Metoda 4: Matrica e Anasjelltë</h4>
+            <p><strong>Kushti:</strong> \(\det(A) \neq 0\)</p>
+            <p>Formula:</p>
+            <div class="formula">
+                \begin{align}
+                A \cdot \vec{x} &= \vec{b} \\
+                \vec{x} &= A^{-1} \cdot \vec{b}
+                \end{align}
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull: Metoda e Matricës së Anasjelltë</h4>
+            <p>Zgjidhni të njëjtin sistem si më sipër:</p>
+            <div class="formula">
+                $$\begin{bmatrix} 2 & 3 \\ 4 & 5 \end{bmatrix} \cdot \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 7 \\ 11 \end{bmatrix}$$
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Gjejmë \(A^{-1}\)</strong></p>
+                <p>\(\det(A) = -2\) (nga shembulli i mëparshëm)</p>
+                <div class="formula">
+                    $$A^{-1} = \frac{1}{-2} \begin{bmatrix} 5 & -3 \\ -4 & 2 \end{bmatrix} = \begin{bmatrix} -5/2 & 3/2 \\ 2 & -1 \end{bmatrix}$$
+                </div>
+                
+                <p><strong>Hapi 2: Shumëzojmë \(\vec{x} = A^{-1} \cdot \vec{b}\)</strong></p>
+                <div class="formula">
+                    \begin{align}
+                    \vec{x} &= \begin{bmatrix} -5/2 & 3/2 \\ 2 & -1 \end{bmatrix} \cdot \begin{bmatrix} 7 \\ 11 \end{bmatrix} \\
+                    &= \begin{bmatrix} -35/2 + 33/2 \\ 14 - 11 \end{bmatrix} \\
+                    &= \begin{bmatrix} -2/2 \\ 3 \end{bmatrix} \\
+                    &= \begin{bmatrix} -1 \\ 3 \end{bmatrix}
+                    \end{align}
+                </div>
+                
+                <p><strong>Zgjidhja:</strong> \((x, y) = (-1, 3)\) ✓</p>
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>Metoda 5: Eliminimi i Gaussit</h4>
+            <p>Transformojmë sistemin në formë shkallore (echelon form) dhe zgjidhim me substitutim mbrapa.</p>
+            
+            <p><strong>Hapat:</strong></p>
+            <ol class="steps">
+                <li>Shkruani matricën e zgjeruar \([A | \vec{b}]\)</li>
+                <li>Përdorni veprime rreshti për ta kthyer në formë shkallore</li>
+                <li>Përdorni substitutimin mbrapa (back substitution)</li>
+            </ol>
+            
+            <p><strong>Veprimet e lejuara në rreshta:</strong></p>
+            <ul>
+                <li>Shkëmbimi i dy rreshtave</li>
+                <li>Shumëzimi i një rreshti me konstante jo-zero</li>
+                <li>Mbledhja e shumëfishtit të një rreshti me rresht tjetër</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar: Metoda e Gaussit</h4>
+            <p>Zgjidhni sistemin 3×3:</p>
+            <div class="formula">
+                \begin{align}
+                x + 2y + z &= 9 \\
+                2x - y + 3z &= 4 \\
+                3x + y + 4z &= 13
+                \end{align}
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Matrica e zgjeruar</strong></p>
+                <div class="formula">
+                    $$\left[\begin{array}{ccc|c}
+                    1 & 2 & 1 & 9 \\
+                    2 & -1 & 3 & 4 \\
+                    3 & 1 & 4 & 13
+                    \end{array}\right]$$
+                </div>
+                
+                <p><strong>Hapi 2: Eliminojmë \(x\) nga rreshti 2 dhe 3</strong></p>
+                <p>\(R_2 = R_2 - 2R_1\):</p>
+                <div class="formula">
+                    $$\left[\begin{array}{ccc|c}
+                    1 & 2 & 1 & 9 \\
+                    0 & -5 & 1 & -14 \\
+                    3 & 1 & 4 & 13
+                    \end{array}\right]$$
+                </div>
+                
+                <p>\(R_3 = R_3 - 3R_1\):</p>
+                <div class="formula">
+                    $$\left[\begin{array}{ccc|c}
+                    1 & 2 & 1 & 9 \\
+                    0 & -5 & 1 & -14 \\
+                    0 & -5 & 1 & -14
+                    \end{array}\right]$$
+                </div>
+                
+                <p><strong>Hapi 3: Eliminojmë \(y\) nga rreshti 3</strong></p>
+                <p>\(R_3 = R_3 - R_2\):</p>
+                <div class="formula">
+                    $$\left[\begin{array}{ccc|c}
+                    1 & 2 & 1 & 9 \\
+                    0 & -5 & 1 & -14 \\
+                    0 & 0 & 0 & 0
+                    \end{array}\right]$$
+                </div>
+                
+                <p><strong>Hapi 4: Substitutimi mbrapa</strong></p>
+                <p>Nga rreshti 2: \(-5y + z = -14\)</p>
+                <p>Nga rreshti 1: \(x + 2y + z = 9\)</p>
+                
+                <p>Ky sistem ka pafundësisht zgjidhje (sepse rreshti i tretë është zero). Le të shprehim zgjidhjen në funksion të \(z\):</p>
+                
+                <p>Nga \(R_2\): \(y = \frac{z + 14}{5}\)</p>
+                <p>Nga \(R_1\): \(x = 9 - 2y - z = 9 - 2\cdot\frac{z+14}{5} - z = \frac{45 - 2z - 28 - 5z}{5} = \frac{17 - 7z}{5}\)</p>
+                
+                <p><strong>Zgjidhja e përgjithshme:</strong></p>
+                <p>\(\left(\frac{17-7t}{5}, \frac{t+14}{5}, t\right)\) ku \(t \in \mathbb{R}\)</p>
+            </div>
+        </div>
+
+        <h3>Interpretimi Gjeometrik</h3>
+
+        <div class="note">
+            <h4>Për sistem 2×2:</h4>
+            <ul>
+                <li>Çdo ekuacion përfaqëson një <strong>drejtëz</strong> në plan</li>
+                <li>Zgjidhja është <strong>pika e prerjes</strong> e dy drejtëzave</li>
+                <li>Nëse drejtëzat janë paralele dhe të ndara → asnjë zgjidhje</li>
+                <li>Nëse drejtëzat përputhen → pafundësisht zgjidhje</li>
+            </ul>
+            
+            <h4>Për sistem 3×3:</h4>
+            <ul>
+                <li>Çdo ekuacion përfaqëson një <strong>plan</strong> në hapësirë 3D</li>
+                <li>Zgjidhja është <strong>pika e prerjes</strong> e tri planeve</li>
+                <li>Tre planet mund të priten në një pikë, një drejtëz, ose fare</li>
+            </ul>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Zgjidhni me substitutim: \(x + y = 10\), \(x - y = 2\)</li>
+                <li>Zgjidhni me eliminim: \(3x + 2y = 12\), \(5x - y = 13\)</li>
+                <li>Zgjidhni me Kramer: \(x + 2y = 5\), \(3x + 4y = 11\)</li>
+                <li>Zgjidhni sistemin 3×3 me Gauss</li>
+                <li>Gjeni për cilat vlera të \(k\) sistemi ka zgjidhje unike</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- TEMA 8 -->
+        <h2 id="tema8">8. Sistemi i Barazimeve Lineare Homogjene</h2>
+
+        <div class="definition">
+            <h3>Përkufizimi</h3>
+            <p>Një <strong>sistem homogjene</strong> është një sistem ekuacionesh lineare ku të gjithë termat e lirë janë zero.</p>
+            
+            <h4>Forma e përgjithshme:</h4>
+            <div class="formula">
+                \begin{align}
+                a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n &= 0 \\
+                a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n &= 0 \\
+                &\vdots \\
+                a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &= 0
+                \end{align}
+            </div>
+            
+            <h4>Forma matricore:</h4>
+            <div class="formula">
+                $$A \cdot \vec{x} = \vec{0}$$
+            </div>
+            <p>Ku \(\vec{0}\) është vektori zero.</p>
+        </div>
+
+        <h3>Vetitë Themelore</h3>
+
+        <div class="important">
+            <h4>Vetia 1: Zgjidhja Triviale</h4>
+            <p>Çdo sistem homogjene ka <strong>të paktën një zgjidhje</strong>:</p>
+            <div class="formula">
+                $$x_1 = x_2 = x_3 = \cdots = x_n = 0$$
+            </div>
+            <p>Kjo quhet <strong>zgjidhja triviale</strong> (ose banale).</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Vetia 2: Kushti për Zgjidhje Jo-Triviale</h4>
+            <p>Sistemi ka zgjidhje jo-triviale (ku jo të gjitha janë zero) <strong>nëse dhe vetëm nëse:</strong></p>
+            <div class="formula">
+                $$\det(A) = 0$$
+            </div>
+        </div>
+
+        <div class="theorem">
+            <h4>Vetia 3: Nëse \(\det(A) \neq 0\)</h4>
+            <p>Sistemi ka vetëm zgjidhjen triviale \(\vec{x} = \vec{0}\)</p>
+        </div>
+
+        <div class="theorem">
+            <h4>Vetia 4: Nëse \(\det(A) = 0\)</h4>
+            <p>Sistemi ka <strong>pafundësisht shumë zgjidhje</strong> jo-triviale</p>
+        </div>
+
+        <h3>Hapësira e Zgjidhjeve</h3>
+
+        <div class="important">
+            <h4>Vetia e Linearitetit</h4>
+            <p>Nëse \(\vec{x}_1\) dhe \(\vec{x}_2\) janë zgjidhje të sistemit homogjene, atëherë:</p>
+            <div class="formula">
+                $$c_1\vec{x}_1 + c_2\vec{x}_2$$
+            </div>
+            <p>është gjithashtu zgjidhje për çdo konstante \(c_1, c_2\).</p>
+            
+            <p><strong>Përfundim:</strong> Zgjidhjet formojnë një <strong>hapësirë vektoriale</strong>.</p>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 1: Zgjidhje e Vetme (Triviale)</h4>
+            <p>Zgjidhni sistemin:</p>
+            <div class="formula">
+                \begin{align}
+                2x + 3y &= 0 \\
+                4x + 5y &= 0
+                \end{align}
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Llogaritja e determinantit</strong></p>
+                <div class="formula">
+                    $$\det(A) = \begin{vmatrix} 2 & 3 \\ 4 & 5 \end{vmatrix} = 2 \cdot 5 - 3 \cdot 4 = 10 - 12 = -2$$
+                </div>
+                <p>Meqë \(\det(A) = -2 \neq 0\), sistemi ka vetëm zgjidhjen triviale.</p>
+                
+                <p><strong>Hapi 2: Verifikimi</strong></p>
+                <p>Le të verifikojmë që \(x = 0, y = 0\) është zgjidhja:</p>
+                <ul>
+                    <li>Ekuacioni 1: \(2(0) + 3(0) = 0\) ✓</li>
+                    <li>Ekuacioni 2: \(4(0) + 5(0) = 0\) ✓</li>
+                </ul>
+                
+                <p><strong>Zgjidhja e vetme:</strong> \((x, y) = (0, 0)\)</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 2: Pafundësisht Zgjidhje</h4>
+            <p>Zgjidhni sistemin:</p>
+            <div class="formula">
+                \begin{align}
+                2x + 4y &= 0 \\
+                x + 2y &= 0
+                \end{align}
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Llogaritja e determinantit</strong></p>
+                <div class="formula">
+                    $$\det(A) = \begin{vmatrix} 2 & 4 \\ 1 & 2 \end{vmatrix} = 2 \cdot 2 - 4 \cdot 1 = 4 - 4 = 0$$
+                </div>
+                <p>Meqë \(\det(A) = 0\), sistemi ka pafundësisht zgjidhje jo-triviale ✓</p>
+                
+                <p><strong>Hapi 2: Gjejmë zgjidhjen e përgjithshme</strong></p>
+                <p>Vërehet që ekuacioni i parë është vetëm 2 herë ekuacioni i dytë, pra në realitet kemi vetëm një ekuacion:</p>
+                <p>Nga ekuacioni i dytë: \(x + 2y = 0\)</p>
+                <p>Zgjidhim për \(x\): \(x = -2y\)</p>
+                
+                <p><strong>Hapi 3: Shprehja e zgjidhjes</strong></p>
+                <p>Le të vendosim \(y = t\) (parametër i lirë), ku \(t \in \mathbb{R}\):</p>
+                <div class="formula">
+                    $$(x, y) = (-2t, t) = t \cdot (-2, 1)$$
+                </div>
+                
+                <p><strong>Zgjidhja e përgjithshme:</strong></p>
+                <div class="formula">
+                    $$\vec{x} = t \begin{bmatrix} -2 \\ 1 \end{bmatrix}, \quad t \in \mathbb{R}$$
+                </div>
+                
+                <p><strong>Shembuj të zgjidhjeve konkrete:</strong></p>
+                <ul>
+                    <li>\(t = 0\): \((x, y) = (0, 0)\) (zgjidhja triviale)</li>
+                    <li>\(t = 1\): \((x, y) = (-2, 1)\)</li>
+                    <li>\(t = -1\): \((x, y) = (2, -1)\)</li>
+                    <li>\(t = 2\): \((x, y) = (-4, 2)\)</li>
+                </ul>
+                
+                <p><strong>Verifikimi për \(t = 1\):</strong></p>
+                <p>Ekuacioni 1: \(2(-2) + 4(1) = -4 + 4 = 0\) ✓</p>
+                <p>Ekuacioni 2: \((-2) + 2(1) = -2 + 2 = 0\) ✓</p>
+            </div>
+        </div>
+
+        <div class="example">
+            <h4>📝 Shembull i Detajuar 3: Sistem 3×3</h4>
+            <p>Zgjidhni sistemin:</p>
+            <div class="formula">
+                \begin{align}
+                x + 2y + z &= 0 \\
+                2x + 4y + 2z &= 0 \\
+                3x + 6y + 3z &= 0
+                \end{align}
+            </div>
+            
+            <div class="solution">
+                <p><strong>Hapi 1: Vëzhgim fillestar</strong></p>
+                <p>Vërehet që:</p>
+                <ul>
+                    <li>Rreshti 2 = 2 × Rreshti 1</li>
+                    <li>Rreshti 3 = 3 × Rreshti 1</li>
+                </ul>
+                <p>Pra \(\det(A) = 0\) (rreshtat janë linearisht të varur)</p>
+                
+                <p><strong>Hapi 2: Thjeshtimi</strong></p>
+                <p>Në realitet, kemi vetëm një ekuacion të pavarur:</p>
+                <p>\(x + 2y + z = 0\)</p>
+                
+                <p><strong>Hapi 3: Zgjidhja e përgjithshme</strong></p>
+                <p>Zgjidhim për \(x\):</p>
+                <p>\(x = -2y - z\)</p>
+                
+                <p>Le të vendosim \(y = s\) dhe \(z = t\) (dy parametra të lirë):</p>
+                <div class="formula">
+                    $$(x, y, z) = (-2s - t, s, t)$$
+                </div>
+                
+                <p>Kjo mund të shkruhet si:</p>
+                <div class="formula">
+                    \begin{align}
+                    \vec{x} &= s \begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix} + t \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix} \\
+                    &= s\vec{v}_1 + t\vec{v}_2, \quad s, t \in \mathbb{R}
+                    \end{align}
+                </div>
+                
+                <p><strong>Interpretimi:</strong> Zgjidhja është një <strong>plan 2-dimensional</strong> që kalon nga origjina.</p>
+                
+                <p><strong>Shembuj konkretë:</strong></p>
+                <ul>
+                    <li>\(s=0, t=0\): \((0, 0, 0)\) - triviale</li>
+                    <li>\(s=1, t=0\): \((-2, 1, 0)\)</li>
+                    <li>\(s=0, t=1\): \((-1, 0, 1)\)</li>
+                    <li>\(s=1, t=1\): \((-3, 1, 1)\)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Rendi dhe Nulliteti</h3>
+
+        <div class="theorem">
+            <h4>Përkufizime</h4>
+            <ul>
+                <li><strong>Rendi i matricës (rank):</strong> Numri maksimal i rreshtave/kolonave të pavarura lineare</li>
+                <li><strong>Nulliteti (nullity):</strong> Dimensioni i hapësirës së zgjidhjeve</li>
+            </ul>
+            
+            <h4>Teorema Rank-Nullity</h4>
+            <div class="formula">
+                $$\text{rank}(A) + \text{nullity}(A) = n$$
+            </div>
+            <p>Ku \(n\) është numri i kolonave (të panjohurve).</p>
+        </div>
+
+        <h3>Aplikime</h3>
+
+        <div class="note">
+            <h4>5 Aplikime Kryesore</h4>
+            <ol>
+                <li><strong>Ekuilibri i sistemeve fizike:</strong> Gjendjet e ekuilibrit shpesh përshkruhen nga sisteme homogjene</li>
+                <li><strong>Ligjet e Kirchhoff:</strong> Në qarqet elektrike, rrymët që plotësojnë ligjet e Kirchhoff</li>
+                <li><strong>Vektorë propë:</strong> Problem klasik: \((A - \lambda I)\vec{x} = \vec{0}\)</li>
+                <li><strong>Hapësirat null:</strong> Kernel i një transformimi linear</li>
+                <li><strong>Ekuacione diferenciale:</strong> Zgjidhjet e ekuacioneve diferenciale homogjene</li>
+            </ol>
+        </div>
+
+        <h3>Krahasimi: Homogjene vs Jo-Homogjene</h3>
+
+        <div class="important">
+            <table>
+                <tr>
+                    <th>Karakteristikë</th>
+                    <th>Homogjene<br>\(A\vec{x} = \vec{0}\)</th>
+                    <th>Jo-Homogjene<br>\(A\vec{x} = \vec{b}\)</th>
+                </tr>
+                <tr>
+                    <td>Zgjidhja triviale</td>
+                    <td>Gjithmonë ekziston</td>
+                    <td>Nuk ekziston</td>
+                </tr>
+                <tr>
+                    <td>Zgjidhjet formojnë</td>
+                    <td>Hapësirë vektoriale</td>
+                    <td>Hapësirë afine</td>
+                </tr>
+                <tr>
+                    <td>Nëse \(\det(A) = 0\)</td>
+                    <td>Pafundësisht zgjidhje</td>
+                    <td>Asnjë OSE pafundësisht</td>
+                </tr>
+                <tr>
+                    <td>Nëse \(\det(A) \neq 0\)</td>
+                    <td>Vetëm \(\vec{x} = \vec{0}\)</td>
+                    <td>Zgjidhje e vetme</td>
+                </tr>
+                <tr>
+                    <td>Kombinim linear</td>
+                    <td>Zgjidhjet mbyllen nën kombinim linear</td>
+                    <td>Zgjidhjet NUK mbyllen</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ Gabim i Shpeshtë</h4>
+            <p>Mos harroni që zgjidhja triviale \(\vec{x} = \vec{0}\) është <strong>GJITHMONË</strong> zgjidhje për sistemet homogjene!</p>
+            <p>Pyetja e vërtetë është: <strong>A ka zgjidhje të tjera përveç kësaj?</strong></p>
+        </div>
+
+        <div class="practice">
+            <h4>🎯 Ushtrime për Praktikë</h4>
+            <ol>
+                <li>Zgjidhni: \(x + y + z = 0\), \(x - y + z = 0\)</li>
+                <li>Për cilat vlera të \(k\) sistemi ka zgjidhje jo-triviale: \(kx + y = 0\), \(x + ky = 0\)</li>
+                <li>Gjeni hapësirën e zgjidhjeve për sistemin me \(\det(A) = 0\)</li>
+                <li>Provoni Teoremën Rank-Nullity për një shembull konkret</li>
+                <li>Gjeni të gjitha zgjidhjet e \(x + 2y + 3z = 0\), \(2x + 4y + 6z = 0\)</li>
+            </ol>
+        </div>
+
+        <hr>
+
+        <!-- PËRFUNDIM -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px; text-align: center; margin: 50px 0; border-radius: 15px;">
+            <h2 style="color: white; border: none; padding: 0; margin-bottom: 20px;">🎓 Përmbledhje Finale</h2>
+            
+            <h3 style="color: white; margin-top: 30px;">✅ Lista e Kontrollit për Provim</h3>
+            <ul style="text-align: left; max-width: 800px; margin: 20px auto; line-height: 2;">
+                <li>✓ <strong>Induksioni matematik:</strong> Mos harroni bazën, hipotezën dhe hapin induktiv</li>
+                <li>✓ <strong>Formula e De Moivre:</strong> Ktheni në formë trigonometrike më parë</li>
+                <li>✓ <strong>Simboli Π:</strong> Lidhja me logaritmet: \(\log(\prod a_i) = \sum \log(a_i)\)</li>
+                <li>✓ <strong>Logaritmet:</strong> Kontrolloni kushtet (baza dhe argumenti pozitivë)</li>
+                <li>✓ <strong>Matricat:</strong> Kontrolloni dimensionet para shumëzimit</li>
+                <li>✓ <strong>Percaktorët:</strong> Përdorni rregullën e Sarrus për 3×3</li>
+                <li>✓ <strong>Sisteme lineare:</strong> Kontrolloni \(\det(A)\) për të ditur llojin e zgjidhjes</li>
+                <li>✓ <strong>Sisteme homogjene:</strong> Gjithmonë ka zgjidhjen \(\vec{x} = \vec{0}\)</li>
+            </ul>
+
+            <h3 style="color: white; margin-top: 30px;">🔑 6 Formula Kryesore</h3>
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 20px auto; max-width: 700px;">
+                <p>1. \(\displaystyle \sum_{i=1}^{n} i = \frac{n(n+1)}{2}\)</p>
+                <p>2. \((r \cdot \text{cis } \theta)^n = r^n \cdot \text{cis}(n\theta)\)</p>
+                <p>3. \(\log_a(xy) = \log_a(x) + \log_a(y)\)</p>
+                <p>4. \(\det(A \cdot B) = \det(A) \cdot \det(B)\)</p>
+                <p>5. \((A \cdot B)^T = B^T \cdot A^T\)</p>
+                <p>6. \(\vec{x} = A^{-1} \cdot \vec{b}\) (nëse \(\det(A) \neq 0\))</p>
+            </div>
+
+            <h2 style="color: white; margin-top: 40px; font-size: 2.5em;">🍀 Suksese në provim! 🍀</h2>
+        </div>
+
+    </div>
+</body>
+</html>

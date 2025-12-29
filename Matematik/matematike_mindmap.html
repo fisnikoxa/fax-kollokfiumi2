@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematikë - Mind Map Interaktive</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .mindmap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .topic-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .topic-title {
+            flex: 1;
+            margin-left: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #764ba2;
+        }
+
+        .expand-icon {
+            font-size: 1.5em;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .topic-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .topic-preview {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .topic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            margin-top: 15px;
+        }
+
+        .topic-card.expanded .topic-content {
+            max-height: 5000px;
+        }
+
+        .content-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .content-section h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .content-section h4 {
+            color: #667eea;
+            margin: 15px 0 8px 0;
+            font-size: 1.05em;
+        }
+
+        .formula-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.05em;
+            overflow-x: auto;
+        }
+
+        .example-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .important-note {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .warning-box {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #dc3545;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 10px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #764ba2;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .topic-card {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .topic-content {
+                max-height: none !important;
+            }
+            .controls, .search-box {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Matematikë - Mind Map Interaktive për Provim</h1>
+        
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Kërko tema, formula, koncepte...">
+        
+        <div class="controls">
+            <button class="btn" onclick="expandAll()">📖 Hap të gjitha</button>
+            <button class="btn" onclick="collapseAll()">📕 Mbyll të gjitha</button>
+            <button class="btn" onclick="window.print()">🖨️ Printo</button>
+        </div>
+
+        <div class="mindmap" id="mindmap">
+            <!-- Topic 1: Induksioni Matematik -->
+            <div class="topic-card" data-topic="1">
+                <div class="topic-header">
+                    <div class="topic-number">1</div>
+                    <div class="topic-title">Induksioni Matematik</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    Metodë provimi për pohime të vërteta për të gjithë numrat natyrorë...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>📚 Përkufizimi</h3>
+                        <p>Induksioni matematik është një metodë provimi që përdoret për të provuar se një pohim është i vërtetë për të gjithë numrat natyrorë n ≥ n₀.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🎯 Tre Hapat e Induksionit</h3>
+                        <ol class="step-list">
+                            <li><strong>Baza e Induksionit:</strong> Provoni që pohimi është i vërtetë për n = n₀ (zakonisht n₀ = 1)</li>
+                            <li><strong>Hipoteza Induktive:</strong> Supozojmë që pohimi është i vërtetë për n = k (ku k ≥ n₀)</li>
+                            <li><strong>Hapi Induktiv:</strong> Provoni që nëse pohimi është i vërtetë për n = k, atëherë ai është i vërtetë edhe për n = k + 1</li>
+                        </ol>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📐 Formula të Rëndësishme</h3>
+                        
+                        <h4>1. Shuma e numrave natyrorë</h4>
+                        <div class="formula-box">
+                            1 + 2 + 3 + ... + n = n(n+1)/2
+                        </div>
+
+                        <h4>2. Shuma e katrorëve</h4>
+                        <div class="formula-box">
+                            1² + 2² + 3² + ... + n² = n(n+1)(2n+1)/6
+                        </div>
+
+                        <h4>3. Shuma e kubëve</h4>
+                        <div class="formula-box">
+                            1³ + 2³ + 3³ + ... + n³ = [n(n+1)/2]²
+                        </div>
+
+                        <h4>4. Progresioni gjeometrik</h4>
+                        <div class="formula-box">
+                            1 + r + r² + ... + rⁿ = (rⁿ⁺¹ - 1)/(r - 1)  (për r ≠ 1)
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull i Plotë</h4>
+                        <p><strong>Provoni:</strong> 1 + 2 + 3 + ... + n = n(n+1)/2</p>
+                        
+                        <p><strong>Hapi 1 (Baza):</strong></p>
+                        <p>Për n = 1: 1 = 1(1+1)/2 = 1 ✓</p>
+                        
+                        <p><strong>Hapi 2 (Hipoteza):</strong></p>
+                        <p>Supozojmë që është e vërtetë për n = k:<br>
+                        1 + 2 + ... + k = k(k+1)/2</p>
+                        
+                        <p><strong>Hapi 3 (Hapi induktiv):</strong></p>
+                        <p>Duhet të provojmë për n = k + 1:<br>
+                        1 + 2 + ... + k + (k+1) = k(k+1)/2 + (k+1)<br>
+                        = (k+1)(k/2 + 1) = (k+1)(k+2)/2 ✓</p>
+                    </div>
+
+                    <div class="important-note">
+                        <strong>⚠️ Këshillë për Provim:</strong> Mos harroni asnjë nga tre hapat! Edhe nëse baza është e thjeshtë, duhet ta shkruani eksplicitisht.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 2: Formulat e De Moivre -->
+            <div class="topic-card" data-topic="2">
+                <div class="topic-header">
+                    <div class="topic-number">2</div>
+                    <div class="topic-title">Formulat e De Moivre</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    Lidhja midis numrave kompleksë dhe funksioneve trigonometrike...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>📚 Përkufizimi</h3>
+                        <p>Formulat e De Moivre lidhin fuqitë dhe rrënjët e numrave kompleksë me funksionet trigonometrike.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔢 Forma Trigonometrike</h3>
+                        <p>Një numër kompleks z = a + bi mund të shkruhet si:</p>
+                        <div class="formula-box">
+                            z = r(cos θ + i sin θ) = r · cis θ
+                        </div>
+                        <p><strong>Ku:</strong></p>
+                        <ul>
+                            <li><strong>r = |z| = √(a² + b²)</strong> (moduli)</li>
+                            <li><strong>θ = arg(z) = arctan(b/a)</strong> (argumenti)</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>⚡ Formula për Fuqitë</h3>
+                        <div class="formula-box">
+                            [r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ)
+                        </div>
+                        <p>Forma e shkurtër:</p>
+                        <div class="formula-box">
+                            (cis θ)ⁿ = cis(nθ)
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>√ Formula për Rrënjët</h3>
+                        <p>Rrënjët e n-të të numrit kompleks z = r(cos θ + i sin θ):</p>
+                        <div class="formula-box">
+                            zₖ = ⁿ√r · [cos((θ + 2πk)/n) + i sin((θ + 2πk)/n)]<br>
+                            Ku k = 0, 1, 2, ..., n-1
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull 1: Gjeni (1 + i)⁸</h4>
+                        
+                        <p><strong>Hapi 1:</strong> Kthejeni në formë trigonometrike</p>
+                        <ul>
+                            <li>r = √(1² + 1²) = √2</li>
+                            <li>θ = arctan(1/1) = π/4</li>
+                            <li>1 + i = √2(cos π/4 + i sin π/4)</li>
+                        </ul>
+                        
+                        <p><strong>Hapi 2:</strong> Aplikoni formulën e De Moivre</p>
+                        <ul>
+                            <li>(1 + i)⁸ = (√2)⁸(cos 8π/4 + i sin 8π/4)</li>
+                            <li>= 16(cos 2π + i sin 2π)</li>
+                            <li>= 16(1 + 0i) = <strong>16</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull 2: Gjeni rrënjët e kubuara të 8</h4>
+                        
+                        <p>z³ = 8 = 8(cos 0 + i sin 0)</p>
+                        
+                        <p><strong>Zgjidhjet:</strong></p>
+                        <ul>
+                            <li>z₀ = 2(cos 0 + i sin 0) = <strong>2</strong></li>
+                            <li>z₁ = 2(cos 2π/3 + i sin 2π/3) = <strong>-1 + i√3</strong></li>
+                            <li>z₂ = 2(cos 4π/3 + i sin 4π/3) = <strong>-1 - i√3</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="important-note">
+                        <strong>📌 Aplikime:</strong>
+                        <ul>
+                            <li>Shumëzimi dhe pjesëtimi i numrave kompleksë</li>
+                            <li>Gjetja e rrënjëve të ekuacioneve algjebrike</li>
+                            <li>Zgjidhja e ekuacioneve trigonometrike</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 3: Simboli Π -->
+            <div class="topic-card" data-topic="3">
+                <div class="topic-header">
+                    <div class="topic-number">3</div>
+                    <div class="topic-title">Simboli i Prodhimit Π</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    Simboli për prodhimin e vargut të numrave, analog me Σ për shumë...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>📚 Përkufizimi</h3>
+                        <p>Simboli Π (pi i madh) përdoret për të shënuar prodhimin e një vargu numrash, ashtu siç Σ (sigma) përdoret për shumën.</p>
+                        <div class="formula-box">
+                            ∏(i=1 to n) aᵢ = a₁ · a₂ · a₃ · ... · aₙ
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>⚙️ Vetitë Themelore</h3>
+                        
+                        <h4>1. Shumëzimi me konstante</h4>
+                        <div class="formula-box">
+                            ∏(i=1 to n) c·aᵢ = cⁿ · ∏(i=1 to n) aᵢ
+                        </div>
+
+                        <h4>2. Ndarja e prodhimit</h4>
+                        <div class="formula-box">
+                            ∏(i=1 to n) (aᵢ · bᵢ) = [∏(i=1 to n) aᵢ] · [∏(i=1 to n) bᵢ]
+                        </div>
+
+                        <h4>3. Fuqia e prodhimit</h4>
+                        <div class="formula-box">
+                            [∏(i=1 to n) aᵢ]ᵐ = ∏(i=1 to n) aᵢᵐ
+                        </div>
+
+                        <h4>4. Lidhja me logaritmet</h4>
+                        <div class="formula-box">
+                            log[∏(i=1 to n) aᵢ] = ∑(i=1 to n) log(aᵢ)
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔢 Shembuj të Rëndësishëm</h3>
+                        
+                        <h4>Faktorialet</h4>
+                        <div class="formula-box">
+                            n! = ∏(i=1 to n) i = 1 · 2 · 3 · ... · n
+                        </div>
+
+                        <h4>Prodhimi i fuqive</h4>
+                        <div class="formula-box">
+                            ∏(i=1 to n) xⁱ = x^(1+2+3+...+n) = x^(n(n+1)/2)
+                        </div>
+
+                        <h4>Prodhimi i vargut aritmetik</h4>
+                        <div class="formula-box">
+                            ∏(i=1 to n) (a + id) = (a+d)(a+2d)(a+3d)...(a+nd)
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembuj Praktikë</h4>
+                        
+                        <p><strong>Shembull 1:</strong> Llogaritni ∏(i=1 to 5) i</p>
+                        <div class="formula-box">
+                            = 1 · 2 · 3 · 4 · 5 = 5! = 120
+                        </div>
+
+                        <p><strong>Shembull 2:</strong> Llogaritni ∏(i=1 to 4) (2i)</p>
+                        <div class="formula-box">
+                            = 2 · 4 · 6 · 8 = 2⁴(1·2·3·4) = 16 · 24 = 384
+                        </div>
+
+                        <p><strong>Shembull 3:</strong> Llogaritni ∏(i=1 to n) (1 + 1/i)</p>
+                        <div class="formula-box">
+                            = 2/1 · 3/2 · 4/3 · ... · (n+1)/n = (n+1)/1 = n + 1
+                        </div>
+                        <p><em>(Vërehet që termat shkurtohen teleskopikisht)</em></p>
+                    </div>
+
+                    <div class="important-note">
+                        <strong>🔑 Lidhja kryesore:</strong> Logaritmi e kthen prodhimin në shumë, që e bën më të lehtë llogaritjen!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 4: Logaritmet -->
+            <div class="topic-card" data-topic="4">
+                <div class="topic-header">
+                    <div class="topic-number">4</div>
+                    <div class="topic-title">Formulat e Logaritmeve</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    Operacioni i anasjelltë i eksponencialës dhe vetitë e tij...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>📚 Përkufizimi</h3>
+                        <div class="formula-box">
+                            logₐ(b) = x  ⟺  aˣ = b
+                        </div>
+                        <p><strong>Kushtet:</strong></p>
+                        <ul>
+                            <li>a > 0, a ≠ 1 (baza)</li>
+                            <li>b > 0 (argumenti)</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📐 10 Formulat Themelore</h3>
+                        
+                        <h4>1. Përkufizimi bazë</h4>
+                        <div class="formula-box">
+                            logₐ(b) = x  ⟺  aˣ = b
+                        </div>
+
+                        <h4>2. Logaritmi i prodhimit</h4>
+                        <div class="formula-box">
+                            logₐ(xy) = logₐ(x) + logₐ(y)
+                        </div>
+
+                        <h4>3. Logaritmi i herësit</h4>
+                        <div class="formula-box">
+                            logₐ(x/y) = logₐ(x) - logₐ(y)
+                        </div>
+
+                        <h4>4. Logaritmi i fuqisë</h4>
+                        <div class="formula-box">
+                            logₐ(xⁿ) = n · logₐ(x)
+                        </div>
+
+                        <h4>5. Logaritmi i rrënjës</h4>
+                        <div class="formula-box">
+                            logₐ(ⁿ√x) = logₐ(x)/n
+                        </div>
+
+                        <h4>6. Ndryshimi i bazës</h4>
+                        <div class="formula-box">
+                            logₐ(b) = logc(b)/logc(a) = 1/logb(a)
+                        </div>
+
+                        <h4>7. Baza dhe argumenti të njëjtë</h4>
+                        <div class="formula-box">
+                            logₐ(a) = 1
+                        </div>
+
+                        <h4>8. Logaritmi i njësisë</h4>
+                        <div class="formula-box">
+                            logₐ(1) = 0
+                        </div>
+
+                        <h4>9. Formula e anasjelltë</h4>
+                        <div class="formula-box">
+                            a^(logₐ(x)) = x
+                        </div>
+
+                        <h4>10. Logaritmi i bazës</h4>
+                        <div class="formula-box">
+                            logₐ(aˣ) = x
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔤 Llojet e Logaritmeve</h3>
+                        
+                        <h4>Logaritmi natyror (ln)</h4>
+                        <div class="formula-box">
+                            ln(x) = logₑ(x)  ku e ≈ 2.71828...
+                        </div>
+
+                        <h4>Logaritmi decimal (log)</h4>
+                        <div class="formula-box">
+                            log(x) = log₁₀(x)
+                        </div>
+
+                        <h4>Logaritmi binar</h4>
+                        <div class="formula-box">
+                            lb(x) = log₂(x)
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembuj Praktikë</h4>
+                        
+                        <p><strong>Shembull 1:</strong> Thjeshtoni log₂(8) + log₂(4)</p>
+                        <div class="formula-box">
+                            = log₂(8 · 4) = log₂(32) = log₂(2⁵) = 5
+                        </div>
+
+                        <p><strong>Shembull 2:</strong> Thjeshtoni log₅(125) - log₅(25)</p>
+                        <div class="formula-box">
+                            = log₅(125/25) = log₅(5) = 1
+                        </div>
+
+                        <p><strong>Shembull 3:</strong> Zgjidhni log₂(x) + log₂(x-2) = 3</p>
+                        <div class="formula-box">
+                            log₂[x(x-2)] = 3<br>
+                            x(x-2) = 2³<br>
+                            x² - 2x = 8<br>
+                            x² - 2x - 8 = 0<br>
+                            (x-4)(x+2) = 0<br>
+                            x = 4  (x = -2 nuk është zgjidhje)
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>⚠️ Mosbarazime me Logaritme</h4>
+                        
+                        <p><strong>Për a > 1:</strong></p>
+                        <div class="formula-box">
+                            logₐ(x) > logₐ(y)  ⟺  x > y
+                        </div>
+
+                        <p><strong>Për 0 < a < 1:</strong></p>
+                        <div class="formula-box">
+                            logₐ(x) > logₐ(y)  ⟺  x < y
+                        </div>
+                        <p><em>(Shenja ndryshon!)</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 5: Matricat dhe Percaktorët -->
+            <div class="topic-card" data-topic="5">
+                <div class="topic-header">
+                    <div class="topic-number">5</div>
+                    <div class="topic-title">Matricat dhe Percaktorët</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    Tabelë drejtkëndore e numrave dhe percaktori i saj...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>📚 Përkufizimi</h3>
+                        <p>Matrica është një tabelë drejtkëndore e numrave të renditura në rreshta dhe kolona.</p>
+                        <div class="formula-box">
+                            A = [aᵢⱼ]ₘₓₙ<br><br>
+                            Ku aᵢⱼ = elementi në rreshtin i dhe kolonën j
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔢 10 Llojet Kryesore të Matricave</h3>
+                        
+                        <h4>1. Matrica katrorë</h4>
+                        <p>m = n (numri i rreshtave = numri i kolonave)</p>
+
+                        <h4>2. Matrica rreshti (1×n)</h4>
+                        <div class="formula-box">
+                            A = [a₁  a₂  a₃  ...  aₙ]
+                        </div>
+
+                        <h4>3. Matrica kolonë (m×1)</h4>
+                        <div class="formula-box">
+                            A = [a₁; a₂; a₃; ...; aₘ]ᵀ
+                        </div>
+
+                        <h4>4. Matrica identitete (I)</h4>
+                        <p>Matrica katrorë me 1 në diagonale, 0 kudo tjetër</p>
+
+                        <h4>5. Matrica zero (O)</h4>
+                        <p>Të gjithë elementet janë 0</p>
+
+                        <h4>6. Matrica diagonale</h4>
+                        <p>Elemente jo-zero vetëm në diagonale</p>
+
+                        <h4>7. Matrica trekëndore sipër</h4>
+                        <p>Të gjitha elementet nën diagonale janë 0</p>
+
+                        <h4>8. Matrica trekëndore poshtë</h4>
+                        <p>Të gjitha elementet mbi diagonale janë 0</p>
+
+                        <h4>9. Matrica simetrike</h4>
+                        <div class="formula-box">
+                            A = Aᵀ  (aᵢⱼ = aⱼᵢ)
+                        </div>
+
+                        <h4>10. Matrica antisimetrike</h4>
+                        <div class="formula-box">
+                            A = -Aᵀ  (aᵢⱼ = -aⱼᵢ, diagonalja është 0)
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>⚙️ Veprimet me Matrica</h3>
+                        
+                        <h4>1. Transpozimi (Aᵀ)</h4>
+                        <p>Shkëmbimi i rreshtave me kolonat</p>
+                        <div class="formula-box">
+                            Nëse A(2×3), atëherë Aᵀ(3×2)
+                        </div>
+
+                        <h4>2. Mbledhja/Zbritja (A ± B)</h4>
+                        <div class="formula-box">
+                            [aᵢⱼ] ± [bᵢⱼ] = [aᵢⱼ ± bᵢⱼ]
+                        </div>
+                        <p><em>(Vetëm për matrica të së njëjtës dimension)</em></p>
+
+                        <h4>3. Shumëzimi me skalar (k·A)</h4>
+                        <div class="formula-box">
+                            k·[aᵢⱼ] = [k·aᵢⱼ]
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🎯 Percaktorët (Determinantet)</h3>
+                        
+                        <h4>Percaktori 2×2</h4>
+                        <div class="formula-box">
+                            det|a  b| = ad - bc<br>
+                               |c  d|
+                        </div>
+
+                        <div class="example-box">
+                            <strong>Shembull:</strong>
+                            <div class="formula-box">
+                                det|3  2| = 3·5 - 2·4 = 15 - 8 = 7<br>
+                                   |4  5|
+                            </div>
+                        </div>
+
+                        <h4>Percaktori 3×3 (Rregulla e Sarrus)</h4>
+                        <div class="formula-box">
+                            det(A) = a₁₁a₂₂a₃₃ + a₁₂a₂₃a₃₁ + a₁₃a₂₁a₃₂<br>
+                                   - a₁₃a₂₂a₃₁ - a₁₁a₂₃a₃₂ - a₁₂a₂₁a₃₃
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📋 7 Vetitë e Percaktorëve</h3>
+                        <ol>
+                            <li>det(A) = det(Aᵀ)</li>
+                            <li>Nëse një rresht/kolonë është zero → det(A) = 0</li>
+                            <li>Dy rreshta/kolona të barabarta → det(A) = 0</li>
+                            <li>Shkëmbimi i dy rreshtave → percaktori ndryshon shenjë</li>
+                            <li>det(k·A) = kⁿ·det(A) për matricë n×n</li>
+                            <li>det(A·B) = det(A)·det(B)</li>
+                            <li>det(A⁻¹) = 1/det(A)</li>
+                        </ol>
+                    </div>
+
+                    <div class="important-note">
+                        <strong>🔑 Kofaktorët:</strong>
+                        <div class="formula-box">
+                            Cᵢⱼ = (-1)^(i+j) · Mᵢⱼ
+                        </div>
+                        <p>Ku Mᵢⱼ është minori (percaktori që mbetet kur fshihet rreshti i dhe kolona j)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 6: Shumëzimi i Matricave -->
+            <div class="topic-card" data-topic="6">
+                <div class="topic-header">
+                    <div class="topic-number">6</div>
+                    <div class="topic-title">Shumëzimi i Matricave</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    Kushtet, algoritmi dhe vetitë e shumëzimit të matricave...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>✅ Kushti i Shumëzimit</h3>
+                        <p>Matrica A(m×n) mund të shumëzohet me matricën B(p×q) vetëm kur <strong>n = p</strong>.</p>
+                        <p>Rezultati do të jetë matrica C(m×q).</p>
+                        <div class="formula-box">
+                            A(m×n) · B(n×q) = C(m×q)
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📐 Formula</h3>
+                        <div class="formula-box">
+                            Nëse C = A · B, atëherë:<br>
+                            cᵢⱼ = Σ(k=1 to n) aᵢₖ · bₖⱼ
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🎯 Algoritmi Hap pas Hapi</h3>
+                        <p><strong>Për të gjetur elementin cᵢⱼ:</strong></p>
+                        <ol class="step-list">
+                            <li>Merrni rreshtin i të matricës A</li>
+                            <li>Merrni kolonën j të matricës B</li>
+                            <li>Shumëzoni elementet përkatëse</li>
+                            <li>Mbledhni produktet</li>
+                        </ol>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull 1: Shumëzimi 2×2</h4>
+                        <div class="formula-box">
+                            A = |1  2|    B = |5  6|<br>
+                                |3  4|        |7  8|<br><br>
+                            
+                            C = A · B = |1·5+2·7  1·6+2·8| = |19  22|<br>
+                                        |3·5+4·7  3·6+4·8|   |43  50|
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull 2: Shumëzimi 2×3 me 3×2</h4>
+                        <div class="formula-box">
+                            A(2×3) = |1  2  3|    B(3×2) = |7   8 |<br>
+                                     |4  5  6|                |9  10 |<br>
+                                                              |11 12 |<br><br>
+                            
+                            c₁₁ = 1·7 + 2·9 + 3·11 = 58<br>
+                            c₁₂ = 1·8 + 2·10 + 3·12 = 64<br>
+                            c₂₁ = 4·7 + 5·9 + 6·11 = 139<br>
+                            c₂₂ = 4·8 + 5·10 + 6·12 = 154<br><br>
+                            
+                            C(2×2) = |58   64 |<br>
+                                     |139  154|
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📋 Vetitë e Shumëzimit</h3>
+                        
+                        <h4>1. Asocativiteti ✓</h4>
+                        <div class="formula-box">
+                            (A · B) · C = A · (B · C)
+                        </div>
+
+                        <h4>2. Distributiviteti ✓</h4>
+                        <div class="formula-box">
+                            A · (B + C) = A · B + A · C<br>
+                            (A + B) · C = A · C + B · C
+                        </div>
+
+                        <h4>3. Shumëzimi me skalar ✓</h4>
+                        <div class="formula-box">
+                            (k·A) · B = k·(A·B) = A·(k·B)
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>⚠️ KUJDES: NUK është komutativ!</h4>
+                        <div class="formula-box">
+                            A · B ≠ B · A  (në përgjithësi)
+                        </div>
+                        <p>Kjo është një nga gabimet më të shpeshta!</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔄 Vetitë e Tjera</h3>
+                        
+                        <h4>Transpozimi i produktit</h4>
+                        <div class="formula-box">
+                            (A · B)ᵀ = Bᵀ · Aᵀ
+                        </div>
+
+                        <h4>Matrica identitete</h4>
+                        <div class="formula-box">
+                            A · I = I · A = A
+                        </div>
+
+                        <h4>Matrica zero</h4>
+                        <div class="formula-box">
+                            A · O = O · A = O
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>⚡ Fuqitë e Matricave</h3>
+                        <p>Për matricë katrorë A:</p>
+                        <div class="formula-box">
+                            A⁰ = I<br>
+                            A¹ = A<br>
+                            A² = A · A<br>
+                            Aⁿ = A · A · ... · A (n herë)<br><br>
+                            Vetia: Aᵐ · Aⁿ = Aᵐ⁺ⁿ
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔄 Matrica e Anasjelltë (A⁻¹)</h3>
+                        
+                        <div class="formula-box">
+                            A · A⁻¹ = A⁻¹ · A = I
+                        </div>
+
+                        <p><strong>Kushti:</strong> A ka anasjelltë vetëm nëse det(A) ≠ 0</p>
+
+                        <h4>Formula për matricë 2×2</h4>
+                        <div class="formula-box">
+                            Nëse A = |a  b|  dhe det(A) = ad - bc ≠ 0<br>
+                                     |c  d|<br><br>
+                            
+                            A⁻¹ = 1/det(A) · | d  -b|<br>
+                                              |-c   a|
+                        </div>
+
+                        <div class="example-box">
+                            <strong>Shembull:</strong>
+                            <div class="formula-box">
+                                A = |3  2|    det(A) = 15 - 8 = 7<br>
+                                    |4  5|<br><br>
+                                
+                                A⁻¹ = 1/7 · | 5  -2| = | 5/7  -2/7|<br>
+                                             |-4   3|   |-4/7   3/7|
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 7: Sisteme Lineare -->
+            <div class="topic-card" data-topic="7">
+                <div class="topic-header">
+                    <div class="topic-number">7</div>
+                    <div class="topic-title">Sistemi i Ekuacioneve Lineare</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    5 metodat e zgjidhjes së sistemeve të ekuacioneve lineare...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>📚 Përkufizimi</h3>
+                        <p>Sistem ekuacionesh lineare është një bashkësi ekuacionesh të shkallës së parë me disa të panjohura.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📋 Forma Matricore</h3>
+                        <div class="formula-box">
+                            A · x = b<br><br>
+                            Ku:<br>
+                            A = [aᵢⱼ] është matrica e koeficientëve<br>
+                            x = [xᵢ] është vektori i të panjohurve<br>
+                            b = [bᵢ] është vektori i termave të lirë
+                        </div>
+
+                        <div class="example-box">
+                            <strong>Shembull:</strong>
+                            <div class="formula-box">
+                                2x + 3y = 7        |2  3| · |x| = |7 |<br>
+                                4x + 5y = 11   ⟹   |4  5|   |y|   |11|
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🎯 Llojet e Zgjidhjeve</h3>
+                        <ol>
+                            <li><strong>Zgjidhje e vetme:</strong> det(A) ≠ 0</li>
+                            <li><strong>Pafundësisht zgjidhje:</strong> Sistemi i varur</li>
+                            <li><strong>Asnjë zgjidhje:</strong> Sistemi i papajtueshëm</li>
+                        </ol>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔧 Metoda 1: Substitutimi</h3>
+                        <div class="example-box">
+                            <div class="formula-box">
+                                x + y = 5<br>
+                                2x - y = 4<br><br>
+                                
+                                Nga ekuacioni i parë: y = 5 - x<br>
+                                Zëvendësojmë: 2x - (5-x) = 4<br>
+                                3x - 5 = 4<br>
+                                x = 3, y = 2
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔧 Metoda 2: Eliminimi (Mbledhja)</h3>
+                        <div class="example-box">
+                            <div class="formula-box">
+                                2x + 3y = 13     ...(1)<br>
+                                3x - 2y = 3      ...(2)<br><br>
+                                
+                                (1)×2: 4x + 6y = 26<br>
+                                (2)×3: 9x - 6y = 9<br>
+                                Mbledhim: 13x = 35<br>
+                                x = 35/13
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔧 Metoda 3: Kramer (Cramer's Rule)</h3>
+                        <p><strong>Kushti:</strong> det(A) ≠ 0</p>
+                        <div class="formula-box">
+                            xᵢ = det(Aᵢ)/det(A)<br><br>
+                            Ku Aᵢ = matrica A me kolonën i zëvendësuar nga b
+                        </div>
+
+                        <div class="example-box">
+                            <h4>Shembull 2×2:</h4>
+                            <div class="formula-box">
+                                2x + 3y = 7<br>
+                                4x + 5y = 11<br><br>
+                                
+                                det(A) = |2  3| = 10 - 12 = -2<br>
+                                         |4  5|<br><br>
+                                
+                                det(Ax) = |7   3| = 35 - 33 = 2<br>
+                                          |11  5|<br><br>
+                                
+                                det(Ay) = |2  7 | = 22 - 28 = -6<br>
+                                          |4  11|<br><br>
+                                
+                                x = 2/(-2) = -1<br>
+                                y = -6/(-2) = 3
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔧 Metoda 4: Matrica e Anasjelltë</h3>
+                        <p><strong>Kushti:</strong> det(A) ≠ 0</p>
+                        <div class="formula-box">
+                            A · x = b<br>
+                            x = A⁻¹ · b
+                        </div>
+
+                        <div class="example-box">
+                            <div class="formula-box">
+                                |2  3| · |x| = |7 |<br>
+                                |4  5|   |y|   |11|<br><br>
+                                
+                                A⁻¹ = 1/(-2) · | 5  -3| = |-5/2   3/2|<br>
+                                               |-4   2|   | 2    -1  |<br><br>
+                                
+                                x = |-5/2   3/2| · |7 | = |-1|<br>
+                                    | 2    -1  |   |11|   | 3|
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔧 Metoda 5: Eliminimi i Gaussit</h3>
+                        <ol class="step-list">
+                            <li>Shkruani matricën e zgjeruar [A|b]</li>
+                            <li>Transformoni në formë shkallore</li>
+                            <li>Përdorni substitutimin mbrapa</li>
+                        </ol>
+
+                        <div class="example-box">
+                            <div class="formula-box">
+                                x + 2y + z = 9<br>
+                                2x - y + 3z = 4<br>
+                                3x + y + 4z = 13<br><br>
+                                
+                                [A|b] = |1   2   1 | 9 |<br>
+                                        |2  -1   3 | 4 |<br>
+                                        |3   1   4 |13 |<br><br>
+                                
+                                (Aplikoni veprime rreshti...)<br>
+                                Pastaj substitutim mbrapa
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🌍 Interpretimi Gjeometrik</h3>
+                        
+                        <h4>Për sistem 2×2:</h4>
+                        <ul>
+                            <li>Çdo ekuacion = një drejtëz në plan</li>
+                            <li>Zgjidhja = pika e prerjes</li>
+                        </ul>
+
+                        <h4>Për sistem 3×3:</h4>
+                        <ul>
+                            <li>Çdo ekuacion = një plan në hapësirë</li>
+                            <li>Zgjidhja = pika e prerjes së tri planeve</li>
+                        </ul>
+                    </div>
+
+                    <div class="important-note">
+                        <strong>🔑 Këshillë për Provim:</strong> Zgjidhni metodën bazuar në det(A):
+                        <ul>
+                            <li>Nëse det(A) ≠ 0 → Kramer ose Matrica e Anasjelltë</li>
+                            <li>Nëse sistemi është i madh → Gauss</li>
+                            <li>Nëse sistemi është i thjeshtë → Substitutim/Eliminim</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 8: Sisteme Homogjene -->
+            <div class="topic-card" data-topic="8">
+                <div class="topic-header">
+                    <div class="topic-number">8</div>
+                    <div class="topic-title">Sisteme Lineare Homogjene</div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-preview">
+                    Sisteme ku të gjithë termat e lirë janë zero...
+                </div>
+                <div class="topic-content">
+                    <div class="content-section">
+                        <h3>📚 Përkufizimi</h3>
+                        <p>Sistem homogjene është një sistem ekuacionesh lineare ku të gjithë termat e lirë janë zero.</p>
+                        <div class="formula-box">
+                            A · x = 0<br><br>
+                            Ku 0 është vektori zero
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🎯 4 Vetitë Themelore</h3>
+                        
+                        <h4>1. Zgjidhja triviale</h4>
+                        <p>Çdo sistem homogjene ka të paktën një zgjidhje:</p>
+                        <div class="formula-box">
+                            x₁ = x₂ = x₃ = ... = xₙ = 0  (zgjidhja triviale)
+                        </div>
+
+                        <h4>2. Kushti për zgjidhje jo-triviale</h4>
+                        <div class="formula-box">
+                            det(A) = 0  ⟹  Pafundësisht zgjidhje jo-triviale
+                        </div>
+
+                        <h4>3. Nëse det(A) ≠ 0</h4>
+                        <div class="formula-box">
+                            Vetëm zgjidhja triviale: x = 0
+                        </div>
+
+                        <h4>4. Nëse det(A) = 0</h4>
+                        <div class="formula-box">
+                            Pafundësisht shumë zgjidhje jo-triviale
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔄 Hapësira e Zgjidhjeve</h3>
+                        <div class="important-note">
+                            <strong>Vetia e linearitetit:</strong>
+                            <p>Nëse x₁ dhe x₂ janë zgjidhje, atëherë:</p>
+                            <div class="formula-box">
+                                c₁x₁ + c₂x₂ është gjithashtu zgjidhje
+                            </div>
+                            <p>Kjo do të thotë që zgjidhjet formojnë një <strong>hapësirë vektoriale</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull 1: Zgjidhje e vetme (triviale)</h4>
+                        <div class="formula-box">
+                            2x + 3y = 0<br>
+                            4x + 5y = 0<br><br>
+                            
+                            det(A) = 10 - 12 = -2 ≠ 0<br><br>
+                            
+                            Zgjidhja e vetme: x = 0, y = 0
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull 2: Pafundësisht zgjidhje</h4>
+                        <div class="formula-box">
+                            2x + 4y = 0<br>
+                            x + 2y = 0<br><br>
+                            
+                            det(A) = 4 - 4 = 0<br><br>
+                            
+                            Nga ekuacioni i dytë: x = -2y<br><br>
+                            
+                            Zgjidhja e përgjithshme:<br>
+                            (x, y) = (-2t, t) ku t ∈ ℝ<br>
+                            Ose në formë vektori: x = t·(-2, 1)
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>💡 Shembull 3: Sistem 3×3</h4>
+                        <div class="formula-box">
+                            x + 2y + z = 0<br>
+                            2x + 4y + 2z = 0<br>
+                            3x + 6y + 3z = 0<br><br>
+                            
+                            Vërehet: R₂ = 2R₁ dhe R₃ = 3R₁<br>
+                            Pra det(A) = 0<br><br>
+                            
+                            Nga ekuacioni i parë: x = -2y - z<br><br>
+                            
+                            Zgjidhja e përgjithshme:<br>
+                            (x, y, z) = (-2s-t, s, t) ku s, t ∈ ℝ<br>
+                            Ose: x = s·(-2, 1, 0) + t·(-1, 0, 1)
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📊 Rendi dhe Nulliteti</h3>
+                        
+                        <h4>Rendi i matricës (rank)</h4>
+                        <p>Numri maksimal i rreshtave/kolonave të pavarura lineare</p>
+
+                        <h4>Nulliteti (nullity)</h4>
+                        <p>Dimensioni i hapësirës së zgjidhjeve</p>
+
+                        <div class="formula-box">
+                            <strong>Teorema Rank-Nullity:</strong><br>
+                            rank(A) + nullity(A) = n<br><br>
+                            Ku n = numri i kolonave
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🔧 Zgjidhja me Metodën Gauss</h3>
+                        <div class="example-box">
+                            <div class="formula-box">
+                                x - y + z = 0<br>
+                                2x + y - z = 0<br>
+                                3x + 3z = 0<br><br>
+                                
+                                [A|0] = |1  -1   1 | 0|<br>
+                                        |2   1  -1 | 0|<br>
+                                        |3   0   3 | 0|<br><br>
+                                
+                                Pas eliminimit:<br>
+                                |1  -1   1 | 0|<br>
+                                |0   3  -3 | 0|<br>
+                                |0   0   0 | 0|<br><br>
+                                
+                                R₂: 3y - 3z = 0 ⟹ y = z<br>
+                                R₁: x - y + z = 0 ⟹ x = 0<br><br>
+                                
+                                Zgjidhja: (x, y, z) = (0, t, t) = t·(0, 1, 1)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>🌟 Aplikime</h3>
+                        <ol>
+                            <li>Ekuilibri i sistemeve fizike</li>
+                            <li>Gjenikat e rrjeteve elektrike (Ligjet e Kirchhoff)</li>
+                            <li>Gjetja e vektorëve propë (eigenvalue problems)</li>
+                            <li>Hapësirat null në algjebër lineare</li>
+                            <li>Zgjidhja e ekuacioneve diferenciale homogjene</li>
+                        </ol>
+                    </div>
+
+                    <div class="content-section">
+                        <h3>📊 Dallimi nga Sistemet Jo-Homogjene</h3>
+                        <table>
+                            <tr>
+                                <th>Karakteristikë</th>
+                                <th>Homogjene (A·x=0)</th>
+                                <th>Jo-Homogjene (A·x=b)</th>
+                            </tr>
+                            <tr>
+                                <td>Zgjidhja triviale</td>
+                                <td>Gjithmonë ekziston</td>
+                                <td>Nuk ekziston</td>
+                            </tr>
+                            <tr>
+                                <td>Zgjidhjet formojnë</td>
+                                <td>Hapësirë vektoriale</td>
+                                <td>Hapësirë afine</td>
+                            </tr>
+                            <tr>
+                                <td>Nëse det(A) = 0</td>
+                                <td>Pafundësisht zgjidhje</td>
+                                <td>Asnjë ose pafundësisht</td>
+                            </tr>
+                            <tr>
+                                <td>Nëse det(A) ≠ 0</td>
+                                <td>Vetëm x = 0</td>
+                                <td>Zgjidhje e vetme</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Gabim i shpeshtë:</strong> Mos harroni se zgjidhja triviale x = 0 është GJITHMONË zgjidhje për sistemet homogjene. Pyetja është: a ka zgjidhje të tjera?
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 30px; border-radius: 15px; margin-top: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <h2 style="color: #764ba2; margin-bottom: 20px;">🎓 Këshilla për Provim</h2>
+            
+            <div class="content-section">
+                <h3>✅ Lista e Kontrollit</h3>
+                <ul style="line-height: 2;">
+                    <li>✓ <strong>Induksioni matematik:</strong> Mos harroni të provoni bazën, hipotezën dhe hapin induktiv</li>
+                    <li>✓ <strong>Formula e De Moivre:</strong> Ktheni në formë trigonometrike më parë</li>
+                    <li>✓ <strong>Simboli Π:</strong> Lidhja me logaritmet: log(∏aᵢ) = Σlog(aᵢ)</li>
+                    <li>✓ <strong>Logaritmet:</strong> Kontrolloni kushtet (baza dhe argumenti pozitivë)</li>
+                    <li>✓ <strong>Matricat:</strong> Kontrolloni dimensionet para shumëzimit</li>
+                    <li>✓ <strong>Percaktorët:</strong> Përdorni rregullën e Sarrus për 3×3</li>
+                    <li>✓ <strong>Sisteme lineare:</strong> Kontrolloni det(A) për të ditur llojin e zgjidhjes</li>
+                    <li>✓ <strong>Sisteme homogjene:</strong> Gjithmonë ka zgjidhjen x = 0</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h3>🔑 6 Formula Kryesore</h3>
+                <div class="formula-box">
+                    1. Σ(i=1 to n) i = n(n+1)/2<br><br>
+                    2. (r·cis θ)ⁿ = rⁿ·cis(nθ)<br><br>
+                    3. logₐ(xy) = logₐ(x) + logₐ(y)<br><br>
+                    4. det(A·B) = det(A)·det(B)<br><br>
+                    5. (A·B)ᵀ = Bᵀ·Aᵀ<br><br>
+                    6. x = A⁻¹·b (nëse det(A) ≠ 0)
+                </div>
+            </div>
+
+            <h2 style="text-align: center; color: #667eea; margin-top: 30px; font-size: 2em;">
+                🍀 Suksese në provim! 🍀
+            </h2>
+        </div>
+    </div>
+
+    <script>
+        // Toggle topic expansion
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('.topic-content')) {
+                    this.classList.toggle('expanded');
+                }
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.topic-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    if (searchTerm.length > 2) {
+                        card.classList.add('expanded');
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Expand all
+        function expandAll() {
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.add('expanded');
+            });
+        }
+
+        // Collapse all
+        function collapseAll() {
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.classList.remove('expanded');
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + E: Expand all
+            if ((e.ctrlKey || e.metaKey) && e.key === 'e') {
+                e.preventDefault();
+                expandAll();
+            }
+            // Ctrl/Cmd + Q: Collapse all
+            if ((e.ctrlKey || e.metaKey) && e.key === 'q') {
+                e.preventDefault();
+                collapseAll();
+            }
+            // Ctrl/Cmd + F: Focus search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                document.getElementById('searchBox').focus();
+            }
+        });
+    </script>
+</body>
+</html>
